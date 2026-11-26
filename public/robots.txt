@@ -78,7 +78,7 @@ Sitemap: https://ktdash.app/sitemap.xml
 #User-agent: facebookexternalhit
 #Crawl-delay: 100
 #Disallow: /
-## Block Facebook/Meta
-#User-agent: meta-externalagent
-#Crawl-delay: 100
-#Disallow: /
+# Block Facebook/Meta
+User-agent: meta-externalagent
+Crawl-delay: 100
+Disallow: /
