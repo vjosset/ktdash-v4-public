@@ -15,6 +15,10 @@ export async function trackEvent(
   v3: string = '',
   r?: string
 ) {
+  // Automated browsers (Puppeteer, Playwright, Selenium) set navigator.webdriver,
+  // often while spoofing a normal browser user-agent that the server filter can't catch.
+  if (navigator.webdriver) return
+
   const isPWA =
     window.matchMedia('(display-mode: standalone)').matches ||
     ('standalone' in navigator && (navigator as any).standalone === true)

@@ -14,7 +14,8 @@
     "build-turbo": "next build --turbo",
     "start": "PORT=7001 next start",
     "lint": "npx eslint \"src/**/*.ts\" --fix",
-    "genseed": "ts-node --compiler-options {\\\"module\\\":\\\"CommonJS\\\"} prisma/generateSeedData.ts"
+    "genseed": "ts-node --compiler-options {\\\"module\\\":\\\"CommonJS\\\"} prisma/generateSeedData.ts",
+    "purgebots": "ts-node --compiler-options {\\\"module\\\":\\\"CommonJS\\\"} prisma/purgeBotEvents.ts"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.1",
@@ -29,6 +30,7 @@
     "date-fns": "^4.1.0",
     "embla-carousel-react": "^8.6.0",
     "formidable": "^3.5.4",
+    "isbot": "^5.2.4",
     "nanoid": "^5.1.5",
     "next": "^16.4.3",
     "next-auth": "^4.24.11",
