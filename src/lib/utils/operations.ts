@@ -345,7 +345,7 @@ You cannot score more than 2VP from this op per turning point.`
 **Additional Rules:**
 
 Each time a friendly operative incapacitates an enemy operative, that friendly operative gains one of your 
-or two of your Dominate tokens if that enemy operative had a Wounds stat of 12 or more.
+or two of your Dominate tokens if that enemy operative had a Wounds stat of 13 or more.
 
 **Victory Points:**  
 
