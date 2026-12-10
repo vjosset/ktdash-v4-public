@@ -1,7 +1,7 @@
 export const runtime = 'nodejs';
 
 import { getAuthSession } from '@/lib/auth';
-import { GAME } from '@/lib/config/game_config';
+import { GAME, PORTRAIT_SIZE, PORTRAIT_THUMB_SIZE } from '@/lib/config/game_config';
 import { prisma } from '@/lib/prisma';
 import { resizeImageToWebp, saveKillteamImage } from '@/lib/utils/imageProcessing';
 import { sanitizeFileName } from '@/lib/utils/utils';
@@ -78,8 +78,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ kil
     if (killteam.userId !== session.user.userId) return new NextResponse('Forbidden', { status: 403 });
 
     // Process images: main 900x600 and thumb 225x150
-    const mainBuf = await resizeImageToWebp(file, 900, 600);
-    const thumbBuf = await resizeImageToWebp(file, 225, 150);
+    const mainBuf = await resizeImageToWebp(file, PORTRAIT_SIZE.width, PORTRAIT_SIZE.height);
+    const thumbBuf = await resizeImageToWebp(file, PORTRAIT_THUMB_SIZE.width, PORTRAIT_THUMB_SIZE.height);
 
     await saveKillteamImage(mainBuf, killteam.userId, killteamId, `killteam_${killteamId}.webp`);
     await saveKillteamImage(thumbBuf, killteam.userId, killteamId, `killteam_${killteamId}_thumb.webp`);

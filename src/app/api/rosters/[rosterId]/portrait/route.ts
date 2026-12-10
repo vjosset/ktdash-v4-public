@@ -1,7 +1,7 @@
 export const runtime = 'nodejs';
 
 import { getAuthSession } from '@/lib/auth';
-import { GAME } from '@/lib/config/game_config';
+import { GAME, PORTRAIT_SIZE } from '@/lib/config/game_config';
 import { prisma } from '@/lib/prisma';
 import { resizeImage, saveImage } from '@/lib/utils/imageProcessing';
 import { sanitizeFileName } from '@/lib/utils/utils';
@@ -82,7 +82,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ ros
 
     // Process the image
     const filename = `roster_${rosterId}.jpg`;
-    const resizedBuffer = await resizeImage(file, 900, 600);
+    const resizedBuffer = await resizeImage(file, PORTRAIT_SIZE.width, PORTRAIT_SIZE.height);
     const publicUrl = await saveImage(resizedBuffer, session.user.userId, roster.rosterId, filename);
 
     // Update the op record

@@ -1,4 +1,4 @@
-import { GAME } from '@/lib/config/game_config'
+import { GAME, PORTRAIT_SIZE } from '@/lib/config/game_config'
 import { Metadata } from 'next'
 import { headers } from 'next/headers'
 
@@ -36,8 +36,8 @@ export async function generatePageMetadata({
   
   const normalizedImages = images.map((img) => ({
     url: img.url.startsWith('http') ? img.url : `${baseUrl}${img.url}`,
-    width: img.width || 1200,
-    height: img.height || 630,
+    width: img.width || PORTRAIT_SIZE.width,
+    height: img.height || PORTRAIT_SIZE.height,
     alt: img.alt || pageTitle,
   }))
 
