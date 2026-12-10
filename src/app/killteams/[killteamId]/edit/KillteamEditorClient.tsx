@@ -1,7 +1,7 @@
 'use client'
 
 import { KillteamLink, RosterLink } from '@/components/shared/Links'
-import PortraitCropper, { getCroppedBlob } from '@/components/shared/PortraitCropper'
+import PortraitCropper, { getCroppedBlob, usePortraitImage } from '@/components/shared/PortraitCropper'
 import { Button, Checkbox, Input, Label, Modal } from '@/components/ui'
 import Markdown from '@/components/ui/Markdown'
 import { AbilityPlain, KillteamPlain, OpTypePlain, OptionPlain, RosterPlain, WeaponPlain, WeaponProfilePlain } from '@/types'
@@ -18,7 +18,6 @@ const MDEditor = dynamic(() => import('@uiw/react-md-editor'), { ssr: false })
 const MAXOPTYPES = 30
 const MAXWEAPONS = 65
 const MAXWEAPONPROFILES = 8
-const MAX_PORTRAIT_BYTES = 10 * 1024 * 1024 // 10MB
 
 const NAME_TYPES = [
   'AESBAER',
@@ -100,7 +99,7 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
   const Stats = dynamic(() => import('@/components/killteam/KillteamStats'), { ssr: false })
 
   // Portrait state
-  const [rawImageSrc, setRawImageSrc] = useState<string | null>(null)
+  const { imageSrc: rawImageSrc, isPreparing: isPreparingImage, selectFile: selectPortraitFile, clear: clearPortraitImage } = usePortraitImage()
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null)
   const [uploadError, setUploadError] = useState<string | null>(null)
   const [isSaving, setIsSaving] = useState(false)
@@ -2325,7 +2324,7 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
                 <div className="flex items-center justify-between">
                   <button
                     className="text-xs text-muted underline"
-                    onClick={() => { setRawImageSrc(null); setCroppedAreaPixels(null) }}
+                    onClick={() => { clearPortraitImage(); setCroppedAreaPixels(null) }}
                   >
                     Choose different image
                   </button>
@@ -2348,7 +2347,7 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
                           throw new Error(err?.error || 'Upload failed')
                         }
                         toast.success('Portrait uploaded')
-                        setRawImageSrc(null)
+                        clearPortraitImage()
                         setCroppedAreaPixels(null)
                         setHasPortrait(true)
                         setPortraitBust(Date.now())
@@ -2368,19 +2367,18 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
                 <input
                   type="file"
                   accept="image/*"
-                  onChange={(e) => {
-                    const f = e.target.files?.[0] || null
+                  onChange={async (e) => {
+                    const f = e.target.files?.[0]
+                    e.target.value = '' // allow re-selecting the same file
                     setUploadError(null)
-                    if (!f) return
-                    if (f.size > MAX_PORTRAIT_BYTES) {
-                      setUploadError('File too large. Max size is 10MB.')
-                      return
-                    }
-                    setRawImageSrc(URL.createObjectURL(f))
                     setCroppedAreaPixels(null)
+                    const error = await selectPortraitFile(f)
+                    if (error) setUploadError(error)
                   }}
+                  disabled={isPreparingImage}
                   className="mt-1"
                 />
+                {isPreparingImage && <p className="text-xs text-muted mt-2">Loading image…</p>}
                 <p className="text-xs text-muted mt-2">WebP will be generated at 900x600 and 225x150 (thumbnail).</p>
                 {uploadError && <p className="text-destructive text-sm mt-2">{uploadError}</p>}
               </>

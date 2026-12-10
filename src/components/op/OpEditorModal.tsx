@@ -1,6 +1,6 @@
 'use client'
 
-import PortraitCropper, { getCroppedBlob } from '@/components/shared/PortraitCropper'
+import PortraitCropper, { getCroppedBlob, usePortraitImage } from '@/components/shared/PortraitCropper'
 import { getOpPortraitUrl, toEpochMs } from '@/lib/utils/imageUrls'
 import { showInfoModal } from '@/lib/utils/showInfoModal'
 import { WeaponRule } from '@/lib/utils/weaponRules'
@@ -25,8 +25,6 @@ interface OpEditorModalProps {
   onClose: () => void
   onSave: (updatedOp: OpPlain) => void
 }
-
-const MAX_PORTRAIT_BYTES = 10 * 1024 * 1024 // 10MB
 
 export default function OpEditorModal({
   isOpen,
@@ -53,22 +51,19 @@ export default function OpEditorModal({
       ? op.optionIds
       : op?.optionIds?.split(',').filter(Boolean) || []
   )
-  const [rawImageSrc, setRawImageSrc] = useState<string | null>(null)
+  const { imageSrc: rawImageSrc, isPreparing: isPreparingImage, selectFile: selectPortraitFile, clear: clearPortraitImage } = usePortraitImage()
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null)
   const [isSaving, setIsSaving] = useState(false)
   const [uploadError, setUploadError] = useState<string | null>(null)
   const [showDeletePortraitConfirmation, setShowDeletePortraitConfirmation] = useState(false)
 
-  const handlePortraitChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePortraitChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
+    e.target.value = '' // allow re-selecting the same file
     setUploadError(null)
-    if (!file) return
-    if (file.size > MAX_PORTRAIT_BYTES) {
-      setUploadError('File too large. Max size is 10MB.')
-      return
-    }
-    setRawImageSrc(URL.createObjectURL(file))
     setCroppedAreaPixels(null)
+    const error = await selectPortraitFile(file)
+    if (error) setUploadError(error)
   }
 
   const selectedOpType = opTypes.find((optype) => optype.opTypeId === opTypeId)
@@ -95,8 +90,11 @@ export default function OpEditorModal({
       setOpTypeId('')
       setWepIds([])
       setOptionIds([])
+      clearPortraitImage()
+      setCroppedAreaPixels(null)
+      setUploadError(null)
     }
-  }, [isOpen])
+  }, [isOpen, clearPortraitImage])
 
   useEffect(() => {
     if (!isEditMode && selectedOpType) {
@@ -147,7 +145,7 @@ export default function OpEditorModal({
         toast.success('Portrait uploaded!')
         op.hasCustomPortrait = true
         op.portraitUpdatedAt = new Date()
-        setRawImageSrc(null)
+        clearPortraitImage()
         setCroppedAreaPixels(null)
         onClose()
       } else {
@@ -420,7 +418,7 @@ export default function OpEditorModal({
                   <div className="flex items-center justify-between">
                     <button
                       className="text-xs text-muted underline"
-                      onClick={() => { setRawImageSrc(null); setCroppedAreaPixels(null) }}
+                      onClick={() => { clearPortraitImage(); setCroppedAreaPixels(null) }}
                     >
                       Choose different image
                     </button>
@@ -433,8 +431,10 @@ export default function OpEditorModal({
                     type="file"
                     accept="image/*"
                     onChange={handlePortraitChange}
+                    disabled={isPreparingImage}
                     className="mt-2 mb-2"
                   />
+                  {isPreparingImage && <p className="text-xs text-muted mb-2">Loading image…</p>}
                   <p className="text-xs text-muted">
                     To be considered for the Roster Spotlight, each operative portrait must be a photo of its painted mini,
                     and the roster portrait must be a photo of all painted minis together.
