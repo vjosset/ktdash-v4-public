@@ -85,6 +85,14 @@ async function exportCoreData() {
         kt.userId = null
     })
 
+    // This file is public: never export real credentials. The placeholder is not a
+    // valid hash, so nobody can log in as a seeded user.
+    const seedUsers = users.map((user) => ({
+      ...user,
+      email: '',
+      password: '!',
+    }))
+
     // Combine into single object
     const coreData = {
       factions,
@@ -97,7 +105,7 @@ async function exportCoreData() {
       weapons,
       weaponprofiles,
       weaponrules,
-      users,
+      users: seedUsers,
       rosters,
       ops
     }

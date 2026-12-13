@@ -1,3 +1,4 @@
+import { MIN_PASSWORD_LENGTH } from '@/lib/config/game_config'
 import { prisma } from '@/lib/prisma'
 import { genId } from '@/lib/utils/utils'
 import { RosterService } from '@/services'
@@ -7,7 +8,7 @@ import { NextResponse } from 'next/server'
 export async function POST(req: Request) {
   const { userName, password } = await req.json()
 
-  if (!userName || !password) {
+  if (typeof userName !== 'string' || typeof password !== 'string' || !userName || !password) {
     return new NextResponse('Missing fields', { status: 400 })
   }
 
@@ -15,8 +16,8 @@ export async function POST(req: Request) {
     return new NextResponse('UserName is too short (minimum 4 characters)', { status: 400 })
   }
 
-  if (password.length < 6) {
-    return new NextResponse('Password is too short (minimum 6 characters)', { status: 400 })
+  if (password.length < MIN_PASSWORD_LENGTH) {
+    return new NextResponse(`Password is too short (minimum ${MIN_PASSWORD_LENGTH} characters)`, { status: 400 })
   }
 
   // Reject usernames with disallowed characters
