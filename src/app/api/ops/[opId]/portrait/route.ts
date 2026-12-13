@@ -88,7 +88,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ opI
     // Process the image
     const filename = `op_${opId}.jpg`;
     const resizedBuffer = await resizeImage(file, PORTRAIT_SIZE.width, PORTRAIT_SIZE.height);
-    const publicUrl = await saveImage(resizedBuffer, session.user.userId, op.rosterId, filename);
+    await saveImage(resizedBuffer, session.user.userId, op.rosterId, filename);
 
     // Update the op record
     await OpService.updateOp(opId, { hasCustomPortrait: true, portraitUpdatedAt: new Date() });
@@ -112,7 +112,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ opI
     })
 
     // Done
-    return NextResponse.json({ url: publicUrl }, { status: 200 });
+    return NextResponse.json({ ok: true }, { status: 200 });
   } catch (err) {
     // Something went wrong
     return NextResponse.json({ error: 'Upload failed', details: String(err) }, { status: 500 });

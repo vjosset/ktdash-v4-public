@@ -83,7 +83,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ ros
     // Process the image
     const filename = `roster_${rosterId}.jpg`;
     const resizedBuffer = await resizeImage(file, PORTRAIT_SIZE.width, PORTRAIT_SIZE.height);
-    const publicUrl = await saveImage(resizedBuffer, session.user.userId, roster.rosterId, filename);
+    await saveImage(resizedBuffer, session.user.userId, roster.rosterId, filename);
 
     // Update the op record
     const updatedRoster = await RosterService.updateRoster(rosterId, { hasCustomPortrait: true, portraitUpdatedAt: new Date() });
