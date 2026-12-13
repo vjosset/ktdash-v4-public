@@ -2,9 +2,7 @@
 
 const nextConfig = {
   reactStrictMode: true,
-  allowedDevOrigins: [],
   agentRules: false, // Stop `next dev` from generating AGENTS.md
-  turbopack: {},
   
   async rewrites() {
     return [
