@@ -1,7 +1,7 @@
 export const runtime = 'nodejs';
 
 import { getAuthSession } from '@/lib/auth';
-import { GAME } from '@/lib/config/game_config';
+import { GAME, PORTRAIT_SIZE } from '@/lib/config/game_config';
 import { prisma } from '@/lib/prisma';
 import { resizeImage, saveImage } from '@/lib/utils/imageProcessing';
 import { sanitizeFileName } from '@/lib/utils/utils';
@@ -87,8 +87,8 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ opI
 
     // Process the image
     const filename = `op_${opId}.jpg`;
-    const resizedBuffer = await resizeImage(file, 900, 600);
-    const publicUrl = await saveImage(resizedBuffer, session.user.userId, op.rosterId, filename);
+    const resizedBuffer = await resizeImage(file, PORTRAIT_SIZE.width, PORTRAIT_SIZE.height);
+    await saveImage(resizedBuffer, session.user.userId, op.rosterId, filename);
 
     // Update the op record
     await OpService.updateOp(opId, { hasCustomPortrait: true, portraitUpdatedAt: new Date() });
@@ -112,7 +112,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ opI
     })
 
     // Done
-    return NextResponse.json({ url: publicUrl }, { status: 200 });
+    return NextResponse.json({ ok: true }, { status: 200 });
   } catch (err) {
     // Something went wrong
     return NextResponse.json({ error: 'Upload failed', details: String(err) }, { status: 500 });

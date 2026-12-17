@@ -1,6 +1,6 @@
 'use client'
 
-import PortraitCropper, { getCroppedBlob } from '@/components/shared/PortraitCropper'
+import PortraitCropper, { getCroppedBlob, usePortraitImage } from '@/components/shared/PortraitCropper'
 import { Button, Input, Label, Modal } from '@/components/ui'
 import MarkdownEditor from '@/components/ui/MarkdownEditor'
 import { getRosterPortraitUrl, toEpochMs } from '@/lib/utils/imageUrls'
@@ -8,8 +8,6 @@ import { RosterPlain } from '@/types'
 import { Area } from 'react-easy-crop'
 import { forwardRef, useImperativeHandle, useState } from 'react'
 import { toast } from 'sonner'
-
-const MAX_PORTRAIT_BYTES = 10 * 1024 * 1024 // 10MB
 
 export interface EditRosterFormRef {
   handleSubmit: () => void
@@ -39,7 +37,7 @@ const EditRosterForm = forwardRef(function EditRosterForm(
   const [description, setDescription] = useState(initialDescription)
   const [activeTab, setActiveTab] = useState<'details' | 'portrait'>('details')
 
-  const [rawImageSrc, setRawImageSrc] = useState<string | null>(null)
+  const { imageSrc: rawImageSrc, isPreparing: isPreparingImage, selectFile: selectPortraitFile, clear: clearPortraitImage } = usePortraitImage()
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null)
   const [uploadError, setUploadError] = useState<string | null>(null)
   const [isSaving, setIsSaving] = useState(false)
@@ -55,16 +53,13 @@ const EditRosterForm = forwardRef(function EditRosterForm(
     }
   }))
 
-  const handlePortraitChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0] || null
+  const handlePortraitChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    e.target.value = '' // allow re-selecting the same file
     setUploadError(null)
-    if (!file) return
-    if (file.size > MAX_PORTRAIT_BYTES) {
-      setUploadError('File too large. Max size is 10MB.')
-      return
-    }
-    setRawImageSrc(URL.createObjectURL(file))
     setCroppedAreaPixels(null)
+    const error = await selectPortraitFile(file)
+    if (error) setUploadError(error)
   }
 
   const handlePortraitSave = async () => {
@@ -90,7 +85,7 @@ const EditRosterForm = forwardRef(function EditRosterForm(
       }
 
       toast.success('Portrait uploaded!')
-      setRawImageSrc(null)
+      clearPortraitImage()
       setCroppedAreaPixels(null)
       roster.hasCustomPortrait = true
       roster.portraitUpdatedAt = new Date()
@@ -210,7 +205,7 @@ const EditRosterForm = forwardRef(function EditRosterForm(
                 <div className="flex items-center justify-between">
                   <button
                     className="text-xs text-muted underline"
-                    onClick={() => { setRawImageSrc(null); setCroppedAreaPixels(null) }}
+                    onClick={() => { clearPortraitImage(); setCroppedAreaPixels(null) }}
                   >
                     Choose different image
                   </button>
@@ -223,8 +218,10 @@ const EditRosterForm = forwardRef(function EditRosterForm(
                   type="file"
                   accept="image/*"
                   onChange={handlePortraitChange}
+                  disabled={isPreparingImage}
                   className="mt-2"
                 />
+                {isPreparingImage && <p className="text-xs text-muted mt-2">Loading image…</p>}
                 <p className="text-xs text-muted mt-2">
                   To be considered for the Roster Spotlight, each operative portrait must be a photo of its painted mini,
                   and the roster portrait must be a photo of all painted minis together.

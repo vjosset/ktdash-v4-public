@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { FiCopy } from 'react-icons/fi'
+import { MIN_PASSWORD_LENGTH } from '@/lib/config/game_config'
 import { UserLink } from '../shared/Links'
 import { Button, Input } from '../ui'
 
@@ -35,7 +36,7 @@ export default function ResetUserPasswordForm({ initialUsername = '' }: Props) {
   }
 
   const doReset = async () => {
-    if (tempPassword.length < 8) {
+    if (tempPassword.length < MIN_PASSWORD_LENGTH) {
       setMessage('Password too short')
       return
     }

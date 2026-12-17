@@ -2,6 +2,7 @@
 
 import { Button, Input } from '@/components/ui'
 import PageTitle from '@/components/ui/PageTitle'
+import { MIN_PASSWORD_LENGTH } from '@/lib/config/game_config'
 import { signIn } from 'next-auth/react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -44,8 +45,8 @@ export default function SignUpPage() {
       return
     }
   
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters long.')
+    if (password.length < MIN_PASSWORD_LENGTH) {
+      setError(`Password must be at least ${MIN_PASSWORD_LENGTH} characters long.`)
       return
     }
 
@@ -86,7 +87,7 @@ export default function SignUpPage() {
       <div className="max-w-sm w-full mx-auto space-y-4">
         <p>
           Create an account to manage your rosters, track stats, and more. <br/>
-          Please ensure your username is at least 4 characters long and your password is at least 6 characters long.<br/>
+          Please ensure your username is at least 4 characters long and your password is at least {MIN_PASSWORD_LENGTH} characters long.<br/>
           Please do not use your email address as a username, as it will not be used for account recovery.
         </p>
         <form onSubmit={handleSubmit} className="space-y-4">

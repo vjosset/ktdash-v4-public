@@ -1,4 +1,5 @@
 import { getAuthSession } from '@/lib/auth'
+import { parseRosterUpdates } from '@/lib/utils/rosterInput'
 import { RosterService } from '@/services/roster.service'
 import { NextResponse } from 'next/server'
 
@@ -29,17 +30,17 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ roster
     return new NextResponse('Forbidden', { status: 403 })
   }
 
-  // Get the PATCH request in full
-  const updates = await req.json()
+  // Get the editable fields from the PATCH request
+  const { data: updates, error } = parseRosterUpdates(await req.json().catch(() => null))
+  if (error !== undefined) return NextResponse.json({ error }, { status: 400 })
 
-  // Check spotlight toggle - Only admin can turn on the spotlight
-  if (updates.isSpotlight && !roster.isSpotlight && session?.user.userId != 'vince') {
-    // Revert to current spotlight value
-    updates.isSpotlight = roster.isSpotlight
+  // Only admin can change spotlight (on or off), even on their own rosters
+  if (session.user.userId != 'vince') {
+    delete updates.isSpotlight
   }
 
   // If we're moving to the next turn, clear the ployIds
-  if (roster.turn < updates.turn) {
+  if (updates.turn !== undefined && roster.turn < updates.turn) {
     updates.ployIds = ''
   }
 

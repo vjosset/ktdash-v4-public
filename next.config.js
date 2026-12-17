@@ -2,7 +2,7 @@
 
 const nextConfig = {
   reactStrictMode: true,
-  allowedDevOrigins: ['localhost:7000'],
+  agentRules: false, // Stop `next dev` from generating AGENTS.md
   
   async rewrites() {
     return [

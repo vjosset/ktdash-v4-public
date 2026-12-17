@@ -72,15 +72,13 @@ export async function saveImage(
   userId: string,
   rosterId: string,
   filename: string
-): Promise<string> {
+): Promise<void> {
   try {
     const baseDir = path.resolve(uploadDir, `user_${userId}`, `roster_${rosterId}`);
     await fs.mkdir(baseDir, { recursive: true });
 
     const destFilePath = path.join(baseDir, filename);
     await fs.writeFile(destFilePath, buffer);
-
-    return `/api/uploads/user_${userId}/roster_${rosterId}/${filename}`;
   } catch (error) {
     throw new Error(`Failed to save image: ${error}`);
   }
@@ -91,15 +89,13 @@ export async function saveKillteamImage(
   userId: string,
   killteamId: string,
   filename: string
-): Promise<string> {
+): Promise<void> {
   try {
     const baseDir = path.resolve(uploadDir, `user_${userId}`, `killteam_${killteamId}`);
     await fs.mkdir(baseDir, { recursive: true });
 
     const destFilePath = path.join(baseDir, filename);
     await fs.writeFile(destFilePath, buffer);
-
-    return `/api/uploads/user_${userId}/killteam_${killteamId}/${filename}`;
   } catch (error) {
     throw new Error(`Failed to save killteam image: ${error}`);
   }
