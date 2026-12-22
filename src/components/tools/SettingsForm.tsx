@@ -148,6 +148,7 @@ export default function SettingsForm() {
                 value={settings.critOps}
                 onChange={(event) => updateSetting('critOps', event.target.value)}
               >
+                <option value="2026">2026</option>
                 <option value="2025">2025</option>
                 <option value="2024">2024</option>
               </select>
@@ -160,6 +161,7 @@ export default function SettingsForm() {
                 value={settings.tacOps}
                 onChange={(event) => updateSetting('tacOps', event.target.value)}
               >
+                <option value="2026">2026</option>
                 <option value="2025">2025</option>
                 <option value="2024">2024</option>
               </select>
