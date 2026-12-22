@@ -18,7 +18,7 @@ import PageTitle from '@/components/ui/PageTitle'
 import { GAME } from '@/lib/config/game_config'
 import { getSetting } from '@/lib/settings'
 import { getOpPortraitUrl, getRosterPortraitUrl, toEpochMs } from '@/lib/utils/imageUrls'
-import { TacOps, TacOps2024 } from '@/lib/utils/operations'
+import { getTacOps } from '@/lib/utils/operations'
 import { showInfoModal } from '@/lib/utils/showInfoModal'
 import { getRosterRepeatedAbilitiesAndOptions } from '@/lib/utils/utils'
 import { WeaponRule } from '@/lib/utils/weaponRules'
@@ -122,7 +122,7 @@ export default function RosterPageClient({
   const printEquipment = roster.killteam?.equipments.filter((eq) => eq.killteamId != null)
 
   // Get TacOps
-  const tacOps = getSetting('tacOps') == '2024' ? TacOps2024 : TacOps
+  const tacOps = getTacOps(getSetting('tacOps'))
   const printTacOps = tacOps.filter((op) => roster?.killteam?.archetypes?.includes(op.archetype))
 
   useEffect(() => {

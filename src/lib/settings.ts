@@ -17,8 +17,8 @@ export type FontFamilySetting = 'oswald' | 'rajdhani' | 'arial narrow'
 export const DEFAULT_SETTINGS: UserSettings = {
   showPortraits: true,
   showOpTypeFirst: false,
-  critOps: '2025',
-  tacOps: '2025',
+  critOps: '2026',
+  tacOps: '2026',
   fontFamily: 'oswald'
 }
 
