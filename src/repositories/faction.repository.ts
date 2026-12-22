@@ -1,5 +1,5 @@
 import type { Faction } from '@prisma/client'
-import { BaseRepository } from './base.repository'
+import { BaseRepository, PUBLIC_USER } from './base.repository'
 
 export class FactionRepository extends BaseRepository {
   async getFactionRow(factionId: string): Promise<Faction | null> {
@@ -12,7 +12,7 @@ export class FactionRepository extends BaseRepository {
     return this.prisma.faction.findUnique({
       where: { factionId },
       include: { killteams: {
-        include: { user: true },
+        include: { user: PUBLIC_USER },
         orderBy: [
           {seq: 'asc'},
           {killteamName: 'asc'}
@@ -36,7 +36,7 @@ export class FactionRepository extends BaseRepository {
       include: {
         killteams: {
           include: {
-            user: true,
+            user: PUBLIC_USER,
             opTypes: {
               orderBy: { seq: 'asc' },
               include: {

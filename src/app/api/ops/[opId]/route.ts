@@ -20,7 +20,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ opId: 
   const session = await getAuthSession()
   if (!session?.user) return new NextResponse('Unauthorized', { status: 401 })
 
-  const op = await OpService.getOp(opId)
+  const op = await OpService.getOpRow(opId)
 
   const rosterRow = (op && op.rosterId) ? await RosterService.getRosterRow(op.rosterId) : null
 
@@ -40,9 +40,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ opId: 
     opOrder
   }
 
-  const newOp = await OpService.updateOp(opId, updates)
-
-  if (!newOp) return new NextResponse('Error', { status: 500 })
+  await OpService.updateOpRow(opId, updates)
 
   // Pull the roster rather than the Op since getRoster applies equipments which aren't directly part of the operative
   const roster = await RosterService.getRoster(op.rosterId)

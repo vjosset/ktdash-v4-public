@@ -4,8 +4,8 @@ import { KillteamLink, RosterLink } from '@/components/shared/Links'
 import PortraitCropper, { getCroppedBlob, usePortraitImage } from '@/components/shared/PortraitCropper'
 import { Button, Checkbox, Input, Label, Modal } from '@/components/ui'
 import Markdown from '@/components/ui/Markdown'
+import MarkdownEditor from '@/components/ui/MarkdownEditor'
 import { AbilityPlain, KillteamPlain, OpTypePlain, OptionPlain, RosterPlain, WeaponPlain, WeaponProfilePlain } from '@/types'
-import { commands } from '@uiw/react-md-editor'
 import dynamic from 'next/dynamic'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -13,7 +13,8 @@ import { Area } from 'react-easy-crop'
 import { FiChevronDown, FiChevronRight, FiCopy, FiDownload, FiHelpCircle, FiMove, FiPlus, FiTrash } from 'react-icons/fi'
 import { toast } from 'sonner'
 
-const MDEditor = dynamic(() => import('@uiw/react-md-editor'), { ssr: false })
+// Stats - display in General tab
+const Stats = dynamic(() => import('@/components/killteam/KillteamStats'), { ssr: false })
 
 const MAXOPTYPES = 30
 const MAXWEAPONS = 65
@@ -95,9 +96,6 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
   const dragPloyId = useRef<string | null>(null)
   const dragEqId = useRef<string | null>(null)
   
-  // Stats - display in General tab
-  const Stats = dynamic(() => import('@/components/killteam/KillteamStats'), { ssr: false })
-
   // Portrait state
   const { imageSrc: rawImageSrc, isPreparing: isPreparingImage, selectFile: selectPortraitFile, clear: clearPortraitImage } = usePortraitImage()
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null)
@@ -1494,7 +1492,7 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
                 </a>
               </div>
               <div className="custom-md-editor">
-                <MDEditor
+                <MarkdownEditor
                   id="ktDescription"
                   value={team.description}
                   onChange={(val) => {
@@ -1503,18 +1501,7 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
                     if (descTimer.current) clearTimeout(descTimer.current)
                     descTimer.current = setTimeout(() => saveField({ description: v }), 800)
                   }}
-                  preview="edit"
-                  data-color-mode="dark"
                   style={{ minHeight: 300 }}
-                  commands={[
-                    commands.bold,
-                    commands.italic,
-                    commands.hr,
-                    commands.divider,
-                    commands.quote,
-                    commands.unorderedListCommand,
-                    commands.orderedListCommand,
-                  ]}
                 />
               </div>
             </div>
@@ -1532,7 +1519,7 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
                 </a>
               </div>
               <div className="custom-md-editor">
-                <MDEditor
+                <MarkdownEditor
                   id="ktComposition"
                   value={team.composition}
                   onChange={(val) => {
@@ -1541,18 +1528,7 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
                     if (compTimer.current) clearTimeout(compTimer.current)
                     compTimer.current = setTimeout(() => saveField({ composition: v }), 800)
                   }}
-                  preview="edit"
-                  data-color-mode="dark"
                   style={{ minHeight: 300 }}
-                  commands={[
-                    commands.bold,
-                    commands.italic,
-                    commands.hr,
-                    commands.divider,
-                    commands.quote,
-                    commands.unorderedListCommand,
-                    commands.orderedListCommand,
-                  ]}
                 />
               </div>
             </div>
@@ -2110,7 +2086,7 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
                                 </a>
                               </div>
                               <div className="custom-md-editor">
-                                <MDEditor
+                                <MarkdownEditor
                                   value={ab.description}
                                   onChange={(val) => {
                                     const v = val || ''
@@ -2126,19 +2102,8 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
                                     if (abilityTimers.current[id]) clearTimeout(abilityTimers.current[id]!)
                                     abilityTimers.current[id] = setTimeout(() => saveAbility({ ...ab, description: v }), 800)
                                   }}
-                                  preview="edit"
-                                  data-color-mode="dark"
                                   style={{ minHeight: 120 }}
-                                  commands={[
-                                    commands.bold,
-                                    commands.italic,
-                                    commands.hr,
-                                    commands.divider,
-                                    commands.quote,
-                                    commands.unorderedListCommand,
-                                    commands.orderedListCommand,
-                                    commands.table,
-                                  ]}
+                                  withTable
                                 />
                               </div>
                             </div>
@@ -2239,7 +2204,7 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
                                 </a>
                               </div>
                               <div className="custom-md-editor">
-                                <MDEditor
+                                <MarkdownEditor
                                   value={opt.description || ''}
                                   onChange={(val) => {
                                     const v = val || ''
@@ -2254,19 +2219,8 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
                                     if (optionTimers.current[id]) clearTimeout(optionTimers.current[id]!)
                                     optionTimers.current[id] = setTimeout(() => saveOption({ ...opt, description: v }), 800)
                                   }}
-                                  preview="edit"
-                                  data-color-mode="dark"
                                   style={{ minHeight: 120 }}
-                                  commands={[
-                                    commands.bold,
-                                    commands.italic,
-                                    commands.hr,
-                                    commands.divider,
-                                    commands.quote,
-                                    commands.unorderedListCommand,
-                                    commands.orderedListCommand,
-                                    commands.table,
-                                  ]}
+                                  withTable
                                 />
                               </div>
                             </div>
@@ -2503,7 +2457,7 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
                     </a>
                   </div>
                   <div className="custom-md-editor">
-                    <MDEditor
+                    <MarkdownEditor
                       value={eq.description || ''}
                       onChange={(val) => {
                         const v = val || ''
@@ -2515,19 +2469,8 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
                         if (equipmentTimers.current[id]) clearTimeout(equipmentTimers.current[id]!)
                         equipmentTimers.current[id] = setTimeout(() => saveEquipment({ ...eq, description: v }), 800)
                       }}
-                      preview="edit"
-                      data-color-mode="dark"
                       style={{ minHeight: 120 }}
-                      commands={[
-                        commands.bold,
-                        commands.italic,
-                        commands.hr,
-                        commands.divider,
-                        commands.quote,
-                        commands.unorderedListCommand,
-                        commands.orderedListCommand,
-                        commands.table,
-                      ]}
+                      withTable
                     />
                   </div>
                 </div>
@@ -2609,7 +2552,7 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
                     </a>
                   </div>
                   <div className="custom-md-editor">
-                    <MDEditor
+                    <MarkdownEditor
                       value={p.description || ''}
                       onChange={(val) => {
                         const v = val || ''
@@ -2621,18 +2564,7 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
                         if (ployTimers.current[id]) clearTimeout(ployTimers.current[id]!)
                         ployTimers.current[id] = setTimeout(() => savePloy({ ...p, description: v }), 800)
                       }}
-                      preview="edit"
-                      data-color-mode="dark"
                       style={{ minHeight: 120 }}
-                      commands={[
-                        commands.bold,
-                        commands.italic,
-                        commands.hr,
-                        commands.divider,
-                        commands.quote,
-                        commands.unorderedListCommand,
-                        commands.orderedListCommand,
-                      ]}
                     />
                   </div>
                 </div>

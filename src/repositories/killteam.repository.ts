@@ -1,5 +1,5 @@
 import type { Killteam } from '@prisma/client';
-import { BaseRepository } from './base.repository';
+import { BaseRepository, PUBLIC_USER } from './base.repository';
 
 export type KillteamScope = 'all' | 'standard' | 'homebrew';
 
@@ -16,7 +16,7 @@ export class KillteamRepository extends BaseRepository {
         killteamId
       },
       include: {
-        user: true,
+        user: PUBLIC_USER,
         // Pull default roster directly via relation
         defaultRoster: true,
         opTypes: {
@@ -117,7 +117,7 @@ export class KillteamRepository extends BaseRepository {
     const killteams = await this.prisma.killteam.findMany({
       where,
       include: {
-        user: true,
+        user: PUBLIC_USER,
         // Include default roster directly to avoid N+1 and old id-matching logic
         defaultRoster: true,
         _count: {

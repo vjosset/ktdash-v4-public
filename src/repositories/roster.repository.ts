@@ -1,12 +1,19 @@
 // @ts-nocheck
 import type { RosterIdentity } from '@/types';
 import type { Roster } from '@prisma/client';
-import { BaseRepository } from './base.repository';
+import { BaseRepository, PUBLIC_USER } from './base.repository';
 
 export class RosterRepository extends BaseRepository {
   async getRosterRow(rosterId: string): Promise<Roster | null> {
     return await this.prisma.roster.findUnique({
       where: { rosterId }
+    })
+  }
+
+  async getRosterSeqRows(rosterIds: string[]) {
+    return await this.prisma.roster.findMany({
+      where: { rosterId: { in: rosterIds } },
+      select: { rosterId: true, userId: true, seq: true }
     })
   }
 
@@ -40,7 +47,7 @@ export class RosterRepository extends BaseRepository {
             }
           }
         },
-        user: true,
+        user: PUBLIC_USER,
         ops: {
           include: {
             opType: {

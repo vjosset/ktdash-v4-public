@@ -28,9 +28,10 @@ export default async function Home() {
   const isLoggedIn = !!session
   const viewerUserId = session?.user?.userId
 
-  const killteams =  await KillteamService.getAllKillteams('standard', { userId: viewerUserId })
-
-  const randomSpotlight =  await RosterService.getRandomSpotlight()
+  const [killteams, randomSpotlight] = await Promise.all([
+    KillteamService.getAllKillteams('standard', { userId: viewerUserId }),
+    RosterService.getRandomSpotlight(),
+  ])
 
   return (
     <>

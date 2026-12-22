@@ -8,7 +8,11 @@ import dynamic from 'next/dynamic'
   non-type import from it (even just `commands`) puts the whole package in the
   page bundle, so the toolbar is resolved here, after the package has loaded.
 */
-const MarkdownEditor = dynamic<MDEditorProps>(
+type MarkdownEditorProps = Omit<MDEditorProps, 'commands'> & {
+  withTable?: boolean // Add the table button to the toolbar
+}
+
+const MarkdownEditor = dynamic<MarkdownEditorProps>(
   () => import('@uiw/react-md-editor').then(({ default: MDEditor, commands }) => {
     const toolbar = [
       commands.bold,
@@ -20,8 +24,10 @@ const MarkdownEditor = dynamic<MDEditorProps>(
       commands.orderedListCommand,
     ]
 
-    return function MarkdownEditorLoaded(props: MDEditorProps) {
-      return <MDEditor preview="edit" data-color-mode="dark" commands={toolbar} {...props} />
+    const toolbarWithTable = [...toolbar, commands.table]
+
+    return function MarkdownEditorLoaded({ withTable, ...props }: MarkdownEditorProps) {
+      return <MDEditor preview="edit" data-color-mode="dark" commands={withTable ? toolbarWithTable : toolbar} {...props} />
     }
   }),
   {
