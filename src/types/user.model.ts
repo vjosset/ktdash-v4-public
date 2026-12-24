@@ -2,7 +2,6 @@ import { Killteam, KillteamPlain, Roster, RosterPlain } from '.'
 
 export type UserPlain = {
   userId: string
-  email?: string | null
   userName?: string | null
   isPrivate?: boolean
   rosters?: RosterPlain[] | null
@@ -11,7 +10,6 @@ export type UserPlain = {
 
 export class User {
   userId: string
-  email?: string | null
   userName: string
   isPrivate: boolean
   rosters?: Roster[] | null
@@ -19,14 +17,12 @@ export class User {
 
   constructor(data: {
     userId: string
-    email: string | null
     userName: string
     isPrivate?: boolean
     rosters?: Roster[] | null
     killteams?: Killteam[] | null
   }) {
     this.userId = data.userId
-    this.email = data.email
     this.userName = data.userName
     this.isPrivate = data.isPrivate ?? false
     this.rosters = data.rosters?.map(roster => roster instanceof Roster ? roster : new Roster(roster))
@@ -36,7 +32,6 @@ export class User {
   toPlain(): UserPlain {
     return {
       userId: this.userId,
-      email: this.email,
       userName: this.userName,
       isPrivate: this.isPrivate,
       rosters: this.rosters?.map((roster) => roster.toPlain()),
