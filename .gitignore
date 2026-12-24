@@ -20,3 +20,4 @@ tools/LoadKillteamHelperQueries.sql
 next-env.d.ts
 tools/**
 useruploads/**
+notes/deploy-notes.md
