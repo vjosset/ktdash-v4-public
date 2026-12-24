@@ -16883,7 +16883,7 @@
       "abilityId": "IMP-INQ-INQ-KAS24-MDC-A-MDC",
       "opTypeId": "IMP-INQ-KAS24-MDC",
       "abilityName": "Medic!",
-      "description": "The first time during each turning point that another friendly KASRKIN operative would be removed from the killzone as incapacitated while visible to and within 3\" of this operative,\nyou can use this rule, providing neither this nor that operative is within control range of an enemy operative.\nIf you do, that friendly operative isn’t incapacitated and has 1 wound remaining. That friendly operative can then immediately perform a free Dash action, but must end that move within this operative's control range.\nSubtract 1 from this and that operative's APL stats until the end of their next activations respectively, and if this rule was used during that friendly operative's activation, that activation ends.  \n\nYou cannot use this rule if this operative is incapacitated.",
+      "description": "The first time during each turning point that another friendly KASRKIN operative would be removed from the killzone as incapacitated while visible to and within 3\" of this operative,\nyou can use this rule, providing neither this nor that operative is within control range of an enemy operative.\nIf you do, that friendly operative isn’t incapacitated and has 1 wound remaining. That friendly operative can then immediately perform a free Dash action, but must end that move within this operative's control range.\nSubtract 1 from this and that operative's APL stats until the end of their next activations respectively, and if this rule was used during that friendly operative's activation, that activation ends.  \n\nYou cannot use this rule if this operative is incapacitated, or if it is a Shoot action and this operative would be a primary or secondary target.",
       "AP": null,
       "isFactionRule": false
     },
@@ -54212,7 +54212,7 @@
       "ATK": "4",
       "HIT": "3+",
       "DMG": "6/7",
-      "WR": "Heavy (Dash only), Prc 2"
+      "WR": "Hvy(Dash), Prc 2"
     },
     {
       "wepprofileId": "SPEC-NPO-DRU-KAB-SC-0",
@@ -54222,7 +54222,7 @@
       "ATK": "5",
       "HIT": "3+",
       "DMG": "3/5",
-      "WR": "Heavy (Dash only), Lethal 5+"
+      "WR": "Hvy(Dash), Lethal 5+"
     },
     {
       "wepprofileId": "SPEC-NPO-DRU-KAB-SH-0",
@@ -54412,7 +54412,7 @@
       "ATK": "4",
       "HIT": "4+",
       "DMG": "4/5",
-      "WR": "Heavy (Dash only)"
+      "WR": "Hvy(Dash)"
     },
     {
       "wepprofileId": "SPEC-NPO-GSC-NHY-ML-0",
@@ -54422,7 +54422,7 @@
       "ATK": "5",
       "HIT": "4+",
       "DMG": "5/6",
-      "WR": "Heavy (Dash only)"
+      "WR": "Hvy(Dash)"
     },
     {
       "wepprofileId": "SPEC-NPO-GSC-NHY-SC-0",
@@ -54432,7 +54432,7 @@
       "ATK": "6",
       "HIT": "4+",
       "DMG": "2/2",
-      "WR": "Blast 1\", Heavy (Dash only), Stun"
+      "WR": "Blast 1\", Hvy(Dash), Stun"
     },
     {
       "wepprofileId": "SPEC-NPO-GSC-NHY-SG-0",
@@ -54482,7 +54482,7 @@
       "ATK": "4",
       "HIT": "3+",
       "DMG": "4/5",
-      "WR": "Heavy (Dash only), PrcCrit1"
+      "WR": "Hvy(Dash), PrcCrit1"
     },
     {
       "wepprofileId": "SPEC-NPO-IMP-BST-HF-0",
@@ -54492,7 +54492,7 @@
       "ATK": "4",
       "HIT": "2+",
       "DMG": "3/3",
-      "WR": "Rng8\", Heavy (Dash only), Sat, Tor2\""
+      "WR": "Rng8\", Hvy(Dash), Sat, Tor2\""
     },
     {
       "wepprofileId": "SPEC-NPO-IMP-BST-MG-0",
@@ -54752,7 +54752,7 @@
       "ATK": "4",
       "HIT": "4+",
       "DMG": "4/2",
-      "WR": "Dev 3, Heavy (Dash only), Prc 2"
+      "WR": "Dev 3, Hvy(Dash), Prc 2"
     },
     {
       "wepprofileId": "SPEC-NPO-MM-HVY-FA-0",
@@ -62262,7 +62262,7 @@
       "ATK": "4",
       "HIT": "3+",
       "DMG": "3/5",
-      "WR": "Heavy (Dash only), Lethal 5+"
+      "WR": "Hvy(Dash), Lethal 5+"
     },
     {
       "wepprofileId": "SPEC-NPO-GSC-NHY-GL-1",
@@ -62282,7 +62282,7 @@
       "ATK": "5",
       "HIT": "4+",
       "DMG": "4/5",
-      "WR": "Heavy (Dash only)"
+      "WR": "Hvy(Dash)"
     },
     {
       "wepprofileId": "SPEC-NPO-GSC-NHY-SC-1",
@@ -62292,7 +62292,7 @@
       "ATK": "4",
       "HIT": "3+",
       "DMG": "4/4",
-      "WR": "Rng6\", Heavy (Dash only), PrcCrit1, Stun"
+      "WR": "Rng6\", Hvy(Dash), PrcCrit1, Stun"
     },
     {
       "wepprofileId": "SPEC-NPO-IMP-BST-HB-1",
@@ -62302,7 +62302,7 @@
       "ATK": "5",
       "HIT": "3+",
       "DMG": "4/5",
-      "WR": "Heavy (Dash only), PrcCrit1, Sat, Tor1\""
+      "WR": "Hvy(Dash), PrcCrit1, Sat, Tor1\""
     },
     {
       "wepprofileId": "SPEC-NPO-IMP-CST-GL-1",
