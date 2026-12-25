@@ -9,7 +9,6 @@ datasource db {
 
 model User {
   userId    String   @id @db.VarChar(20)
-  email     String?  @db.VarChar(250)
   userName  String   @unique @db.VarChar(250)
   password  String   @db.VarChar(250)
   isPrivate Boolean  @default(false)

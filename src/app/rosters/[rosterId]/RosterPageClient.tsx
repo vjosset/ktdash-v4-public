@@ -19,7 +19,7 @@ import PageTitle from '@/components/ui/PageTitle'
 import { GAME } from '@/lib/config/game_config'
 import { getSetting } from '@/lib/settings'
 import { getOpPortraitUrl, getRosterPortraitUrl, toEpochMs } from '@/lib/utils/imageUrls'
-import { CritOps, CritOps2024, TacOps, TacOps2024 } from '@/lib/utils/operations'
+import { getCritOps, getTacOps } from '@/lib/utils/operations'
 import { showInfoModal } from '@/lib/utils/showInfoModal'
 import { getRosterRepeatedAbilitiesAndOptions } from '@/lib/utils/utils'
 import { WeaponRule } from '@/lib/utils/weaponRules'
@@ -138,8 +138,8 @@ export default function RosterPageClient({
   const printPloys = printOptions.ploys ? (roster.killteam?.ploys ?? []) : []
 
   // Ops: either every Tac Op for the team's archetypes, or just the ops picked on the Ops tab
-  const tacOps = getSetting('tacOps') == '2024' ? TacOps2024 : TacOps
-  const critOps = getSetting('critOps') == '2024' ? CritOps2024 : CritOps
+  const tacOps = getTacOps(getSetting('tacOps'))
+  const critOps = getCritOps(getSetting('critOps'))
   const teamTacOps = tacOps.filter((op) => roster?.killteam?.archetypes?.includes(op.archetype))
   const selectedOps = [
     ...critOps.filter((op) => op.title === selectedOpTitles.crit).map((op) => ({ ...op, label: 'Crit Op' })),

@@ -4706,7 +4706,7 @@
       "killteamId": "IMP-INQ",
       "seq": 6,
       "opTypeName": "Gun Servitor",
-      "MOVE": "6\"",
+      "MOVE": "5\"",
       "APL": 1,
       "SAVE": "4+",
       "WOUNDS": 11,
@@ -13499,7 +13499,7 @@
       "abilityId": "IMP-WS-FB-ES",
       "opTypeId": "IMP-WS-FB",
       "abilityName": "Elemental Storm",
-      "description": "STRATEGIC GAMBIT. Remove your Storm marker from the killzone (if any), then place it in the killzone.\r Whenever an operative is wholly within 6\" horizontally of your Storm marker, it’s wholly within your STORM.\r \r Each friendly WOLF SCOUT operative can perform the Charge action while it has a Conceal order if it ends that action within your STORM.",
+      "description": "STRATEGIC GAMBIT. Remove your Storm marker from the killzone (if any), then place it in the killzone.\r Whenever an operative is wholly within 6\" horizontally of your Storm marker, it’s wholly within your STORM.\r \r Each friendly WOLF SCOUT operative can perform the Charge action while it has a Conceal order if it ends that action wholly within your STORM.",
       "AP": null,
       "isFactionRule": true
     },
@@ -13507,7 +13507,7 @@
       "abilityId": "IMP-WS-FE-ES",
       "opTypeId": "IMP-WS-FE",
       "abilityName": "Elemental Storm",
-      "description": "STRATEGIC GAMBIT. Remove your Storm marker from the killzone (if any), then place it in the killzone.\r Whenever an operative is wholly within 6\" horizontally of your Storm marker, it’s wholly within your STORM.\r \r Each friendly WOLF SCOUT operative can perform the Charge action while it has a Conceal order if it ends that action within your STORM.",
+      "description": "STRATEGIC GAMBIT. Remove your Storm marker from the killzone (if any), then place it in the killzone.\r Whenever an operative is wholly within 6\" horizontally of your Storm marker, it’s wholly within your STORM.\r \r Each friendly WOLF SCOUT operative can perform the Charge action while it has a Conceal order if it ends that action wholly within your STORM.",
       "AP": null,
       "isFactionRule": true
     },
@@ -13515,7 +13515,7 @@
       "abilityId": "IMP-WS-GNR-ES",
       "opTypeId": "IMP-WS-GNR",
       "abilityName": "Elemental Storm",
-      "description": "STRATEGIC GAMBIT. Remove your Storm marker from the killzone (if any), then place it in the killzone.\r Whenever an operative is wholly within 6\" horizontally of your Storm marker, it’s wholly within your STORM.\r \r Each friendly WOLF SCOUT operative can perform the Charge action while it has a Conceal order if it ends that action within your STORM.",
+      "description": "STRATEGIC GAMBIT. Remove your Storm marker from the killzone (if any), then place it in the killzone.\r Whenever an operative is wholly within 6\" horizontally of your Storm marker, it’s wholly within your STORM.\r \r Each friendly WOLF SCOUT operative can perform the Charge action while it has a Conceal order if it ends that action wholly within your STORM.",
       "AP": null,
       "isFactionRule": true
     },
@@ -13523,7 +13523,7 @@
       "abilityId": "IMP-WS-HNT-ES",
       "opTypeId": "IMP-WS-HNT",
       "abilityName": "Elemental Storm",
-      "description": "STRATEGIC GAMBIT. Remove your Storm marker from the killzone (if any), then place it in the killzone.\r Whenever an operative is wholly within 6\" horizontally of your Storm marker, it’s wholly within your STORM.\r \r Each friendly WOLF SCOUT operative can perform the Charge action while it has a Conceal order if it ends that action within your STORM.",
+      "description": "STRATEGIC GAMBIT. Remove your Storm marker from the killzone (if any), then place it in the killzone.\r Whenever an operative is wholly within 6\" horizontally of your Storm marker, it’s wholly within your STORM.\r \r Each friendly WOLF SCOUT operative can perform the Charge action while it has a Conceal order if it ends that action wholly within your STORM.",
       "AP": null,
       "isFactionRule": true
     },
@@ -13531,7 +13531,7 @@
       "abilityId": "IMP-WS-LDR-ES",
       "opTypeId": "IMP-WS-LDR",
       "abilityName": "Elemental Storm",
-      "description": "STRATEGIC GAMBIT. Remove your Storm marker from the killzone (if any), then place it in the killzone.\r Whenever an operative is wholly within 6\" horizontally of your Storm marker, it’s wholly within your STORM.\r \r Each friendly WOLF SCOUT operative can perform the Charge action while it has a Conceal order if it ends that action within your STORM.",
+      "description": "STRATEGIC GAMBIT. Remove your Storm marker from the killzone (if any), then place it in the killzone.\r Whenever an operative is wholly within 6\" horizontally of your Storm marker, it’s wholly within your STORM.\r \r Each friendly WOLF SCOUT operative can perform the Charge action while it has a Conceal order if it ends that action wholly within your STORM.",
       "AP": null,
       "isFactionRule": true
     },
@@ -13539,7 +13539,7 @@
       "abilityId": "IMP-WS-RP-ES",
       "opTypeId": "IMP-WS-RP",
       "abilityName": "Elemental Storm",
-      "description": "STRATEGIC GAMBIT. Remove your Storm marker from the killzone (if any), then place it in the killzone.\r Whenever an operative is wholly within 6\" horizontally of your Storm marker, it’s wholly within your STORM.\r \r Each friendly WOLF SCOUT operative can perform the Charge action while it has a Conceal order if it ends that action within your STORM.",
+      "description": "STRATEGIC GAMBIT. Remove your Storm marker from the killzone (if any), then place it in the killzone.\r Whenever an operative is wholly within 6\" horizontally of your Storm marker, it’s wholly within your STORM.\r \r Each friendly WOLF SCOUT operative can perform the Charge action while it has a Conceal order if it ends that action wholly within your STORM.",
       "AP": null,
       "isFactionRule": true
     },
@@ -13547,7 +13547,7 @@
       "abilityId": "IMP-WS-TM-ES",
       "opTypeId": "IMP-WS-TM",
       "abilityName": "Elemental Storm",
-      "description": "STRATEGIC GAMBIT. Remove your Storm marker from the killzone (if any), then place it in the killzone.\r Whenever an operative is wholly within 6\" horizontally of your Storm marker, it’s wholly within your STORM.\r \r Each friendly WOLF SCOUT operative can perform the Charge action while it has a Conceal order if it ends that action within your STORM.",
+      "description": "STRATEGIC GAMBIT. Remove your Storm marker from the killzone (if any), then place it in the killzone.\r Whenever an operative is wholly within 6\" horizontally of your Storm marker, it’s wholly within your STORM.\r \r Each friendly WOLF SCOUT operative can perform the Charge action while it has a Conceal order if it ends that action wholly within your STORM.",
       "AP": null,
       "isFactionRule": true
     },
@@ -13555,7 +13555,7 @@
       "abilityId": "IMP-WS-WLF-ES",
       "opTypeId": "IMP-WS-WLF",
       "abilityName": "Elemental Storm",
-      "description": "STRATEGIC GAMBIT. Remove your Storm marker from the killzone (if any), then place it in the killzone.\r Whenever an operative is wholly within 6\" horizontally of your Storm marker, it’s wholly within your STORM.\r \r Each friendly WOLF SCOUT operative can perform the Charge action while it has a Conceal order if it ends that action within your STORM.",
+      "description": "STRATEGIC GAMBIT. Remove your Storm marker from the killzone (if any), then place it in the killzone.\r Whenever an operative is wholly within 6\" horizontally of your Storm marker, it’s wholly within your STORM.\r \r Each friendly WOLF SCOUT operative can perform the Charge action while it has a Conceal order if it ends that action wholly within your STORM.",
       "AP": null,
       "isFactionRule": true
     },
@@ -16883,7 +16883,7 @@
       "abilityId": "IMP-INQ-INQ-KAS24-MDC-A-MDC",
       "opTypeId": "IMP-INQ-KAS24-MDC",
       "abilityName": "Medic!",
-      "description": "The first time during each turning point that another friendly KASRKIN operative would be removed from the killzone as incapacitated while visible to and within 3\" of this operative,\nyou can use this rule, providing neither this nor that operative is within control range of an enemy operative.\nIf you do, that friendly operative isn’t incapacitated and has 1 wound remaining. That friendly operative can then immediately perform a free Dash action, but must end that move within this operative's control range.\nSubtract 1 from this and that operative's APL stats until the end of their next activations respectively, and if this rule was used during that friendly operative's activation, that activation ends.  \n\nYou cannot use this rule if this operative is incapacitated.",
+      "description": "The first time during each turning point that another friendly KASRKIN operative would be removed from the killzone as incapacitated while visible to and within 3\" of this operative,\nyou can use this rule, providing neither this nor that operative is within control range of an enemy operative.\nIf you do, that friendly operative isn’t incapacitated and has 1 wound remaining. That friendly operative can then immediately perform a free Dash action, but must end that move within this operative's control range.\nSubtract 1 from this and that operative's APL stats until the end of their next activations respectively, and if this rule was used during that friendly operative's activation, that activation ends.  \n\nYou cannot use this rule if this operative is incapacitated, or if it is a Shoot action and this operative would be a primary or secondary target.",
       "AP": null,
       "isFactionRule": false
     },
@@ -17123,7 +17123,15 @@
       "abilityId": "AEL-EXO-CB-A-MS",
       "opTypeId": "AEL-EXO-CB",
       "abilityName": "Mercurial Speed",
-      "description": "Controlled breeding and harsh environments have granted drakesteeds powerful muscles. At their master's command, they can switch from poised stillness to breakneck lunges too fast for the eye to follow.\n\nEach friendly EXODITE DRAGON MASTER operative has a SPEED that has three levels: SPEED 3-, SPEED 4+ and SPEED 7+. An operative can only have one SPEED level at a time, and it starts the battle with SPEED 3-.\n\nAn EXODITE DRAGON MASTER MOUNTED operative has SPEED 3- if either of the following are true:\n\n- It ends the Sprint action and it either moved backwards or less than 4\" forwards.\n\n- It ends its activation without performing the Sprint action.\n\nAn EXODITE DRAGON MASTER MOUNTED operative has SPEED 4+ if it ends the Sprint action and moved 4\" or more during that action, or SPEED 7+ instead if it moved 7\" or more during that action.\n\nWhenever an operative is shooting a friendly EXODITE DRAGON MASTER operative, if that friendly operative has SPEED 4+, you can retain one of your defence dice as a normal success without rolling it; if it has SPEED 7+, you can retain one as a critical success instead.\n\nEXODITE DRAGON MASTER DRAKOLITHE operatives' SPEED changes as described on their datacard.",
+      "description": "_Controlled breeding and harsh environments have granted drakesteeds powerful muscles. At their master's command, they can switch from poised stillness to breakneck lunges too fast for the eye to follow._\n\nEach friendly EXODITE DRAGON MASTER operative has a SPEED that has three levels: SPEED 3-, SPEED 4+ and SPEED 7+. An operative can only have one SPEED level at a time, and it starts the battle with SPEED 3-.\n\nAn EXODITE DRAGON MASTER MOUNTED operative has SPEED 3- if either of the following are true:\n\n- It ends the Sprint action and it either moved backwards or less than 4\" forwards.\n\n- It ends its activation without performing the Sprint action.\n\nAn EXODITE DRAGON MASTER MOUNTED operative has SPEED 4+ if it ends the Sprint action and moved 4\" or more during that action, or SPEED 7+ instead if it moved 7\" or more during that action.\n\nWhenever an operative is shooting a friendly EXODITE DRAGON MASTER operative, if that friendly operative has SPEED 4+, you can retain one of your defence dice as a normal success without rolling it; if it has SPEED 7+, you can retain one as a critical success instead.\n\nEXODITE DRAGON MASTER DRAKOLITHE operatives' SPEED changes as described on their datacard.",
+      "AP": null,
+      "isFactionRule": true
+    },
+    {
+      "abilityId": "AEL-EXO-DR-A-MS",
+      "opTypeId": "AEL-EXO-DR",
+      "abilityName": "Mercurial Speed",
+      "description": "_Controlled breeding and harsh environments have granted drakesteeds powerful muscles. At their master's command, they can switch from poised stillness to breakneck lunges too fast for the eye to follow._\n\nEach friendly EXODITE DRAGON MASTER operative has a SPEED that has three levels: SPEED 3-, SPEED 4+ and SPEED 7+. An operative can only have one SPEED level at a time, and it starts the battle with SPEED 3-.\n\nAn EXODITE DRAGON MASTER MOUNTED operative has SPEED 3- if either of the following are true:\n\n- It ends the Sprint action and it either moved backwards or less than 4\" forwards.\n\n- It ends its activation without performing the Sprint action.\n\nAn EXODITE DRAGON MASTER MOUNTED operative has SPEED 4+ if it ends the Sprint action and moved 4\" or more during that action, or SPEED 7+ instead if it moved 7\" or more during that action.\n\nWhenever an operative is shooting a friendly EXODITE DRAGON MASTER operative, if that friendly operative has SPEED 4+, you can retain one of your defence dice as a normal success without rolling it; if it has SPEED 7+, you can retain one as a critical success instead.\n\nEXODITE DRAGON MASTER DRAKOLITHE operatives' SPEED changes as described on their datacard.",
       "AP": null,
       "isFactionRule": true
     },
@@ -17131,7 +17139,7 @@
       "abilityId": "AEL-EXO-LS-A-MS",
       "opTypeId": "AEL-EXO-LS",
       "abilityName": "Mercurial Speed",
-      "description": "Controlled breeding and harsh environments have granted drakesteeds powerful muscles. At their master's command, they can switch from poised stillness to breakneck lunges too fast for the eye to follow.\n\nEach friendly EXODITE DRAGON MASTER operative has a SPEED that has three levels: SPEED 3-, SPEED 4+ and SPEED 7+. An operative can only have one SPEED level at a time, and it starts the battle with SPEED 3-.\n\nAn EXODITE DRAGON MASTER MOUNTED operative has SPEED 3- if either of the following are true:\n\n- It ends the Sprint action and it either moved backwards or less than 4\" forwards.\n\n- It ends its activation without performing the Sprint action.\n\nAn EXODITE DRAGON MASTER MOUNTED operative has SPEED 4+ if it ends the Sprint action and moved 4\" or more during that action, or SPEED 7+ instead if it moved 7\" or more during that action.\n\nWhenever an operative is shooting a friendly EXODITE DRAGON MASTER operative, if that friendly operative has SPEED 4+, you can retain one of your defence dice as a normal success without rolling it; if it has SPEED 7+, you can retain one as a critical success instead.\n\nEXODITE DRAGON MASTER DRAKOLITHE operatives' SPEED changes as described on their datacard.",
+      "description": "_Controlled breeding and harsh environments have granted drakesteeds powerful muscles. At their master's command, they can switch from poised stillness to breakneck lunges too fast for the eye to follow._\n\nEach friendly EXODITE DRAGON MASTER operative has a SPEED that has three levels: SPEED 3-, SPEED 4+ and SPEED 7+. An operative can only have one SPEED level at a time, and it starts the battle with SPEED 3-.\n\nAn EXODITE DRAGON MASTER MOUNTED operative has SPEED 3- if either of the following are true:\n\n- It ends the Sprint action and it either moved backwards or less than 4\" forwards.\n\n- It ends its activation without performing the Sprint action.\n\nAn EXODITE DRAGON MASTER MOUNTED operative has SPEED 4+ if it ends the Sprint action and moved 4\" or more during that action, or SPEED 7+ instead if it moved 7\" or more during that action.\n\nWhenever an operative is shooting a friendly EXODITE DRAGON MASTER operative, if that friendly operative has SPEED 4+, you can retain one of your defence dice as a normal success without rolling it; if it has SPEED 7+, you can retain one as a critical success instead.\n\nEXODITE DRAGON MASTER DRAKOLITHE operatives' SPEED changes as described on their datacard.",
       "AP": null,
       "isFactionRule": true
     },
@@ -17139,7 +17147,7 @@
       "abilityId": "AEL-EXO-SS-A-MS",
       "opTypeId": "AEL-EXO-SS",
       "abilityName": "Mercurial Speed",
-      "description": "Controlled breeding and harsh environments have granted drakesteeds powerful muscles. At their master's command, they can switch from poised stillness to breakneck lunges too fast for the eye to follow.\n\nEach friendly EXODITE DRAGON MASTER operative has a SPEED that has three levels: SPEED 3-, SPEED 4+ and SPEED 7+. An operative can only have one SPEED level at a time, and it starts the battle with SPEED 3-.\n\nAn EXODITE DRAGON MASTER MOUNTED operative has SPEED 3- if either of the following are true:\n\n- It ends the Sprint action and it either moved backwards or less than 4\" forwards.\n\n- It ends its activation without performing the Sprint action.\n\nAn EXODITE DRAGON MASTER MOUNTED operative has SPEED 4+ if it ends the Sprint action and moved 4\" or more during that action, or SPEED 7+ instead if it moved 7\" or more during that action.\n\nWhenever an operative is shooting a friendly EXODITE DRAGON MASTER operative, if that friendly operative has SPEED 4+, you can retain one of your defence dice as a normal success without rolling it; if it has SPEED 7+, you can retain one as a critical success instead.\n\nEXODITE DRAGON MASTER DRAKOLITHE operatives' SPEED changes as described on their datacard.",
+      "description": "_Controlled breeding and harsh environments have granted drakesteeds powerful muscles. At their master's command, they can switch from poised stillness to breakneck lunges too fast for the eye to follow._\n\nEach friendly EXODITE DRAGON MASTER operative has a SPEED that has three levels: SPEED 3-, SPEED 4+ and SPEED 7+. An operative can only have one SPEED level at a time, and it starts the battle with SPEED 3-.\n\nAn EXODITE DRAGON MASTER MOUNTED operative has SPEED 3- if either of the following are true:\n\n- It ends the Sprint action and it either moved backwards or less than 4\" forwards.\n\n- It ends its activation without performing the Sprint action.\n\nAn EXODITE DRAGON MASTER MOUNTED operative has SPEED 4+ if it ends the Sprint action and moved 4\" or more during that action, or SPEED 7+ instead if it moved 7\" or more during that action.\n\nWhenever an operative is shooting a friendly EXODITE DRAGON MASTER operative, if that friendly operative has SPEED 4+, you can retain one of your defence dice as a normal success without rolling it; if it has SPEED 7+, you can retain one as a critical success instead.\n\nEXODITE DRAGON MASTER DRAKOLITHE operatives' SPEED changes as described on their datacard.",
       "AP": null,
       "isFactionRule": true
     },
@@ -18435,7 +18443,7 @@
       "abilityId": "IMP-WS-TM-PM",
       "opTypeId": "IMP-WS-TM",
       "abilityName": "Proximity Mine",
-      "description": "The first time your Haywire Mine marker is within another operative’s control range, remove that marker, subtract 1 from that operative’s APL stat until the end of its next activation,\nand inflict 2D3+3 damage on it (or D3+6 if that marker is within 6\" horizontally of your Storm marker);\nif it isn’t incapacitated, end its action (if any), even if that action’s effects aren’t fulfilled.\nIf it cannot be placed, move it the minimum amount to do so. Note that this operative is ignored for these effects (i.e. it cannot set it off or take damage from that marker).",
+      "description": "The first time your Haywire Mine marker is within another operative’s control range, remove that marker, subtract 1 from that operative’s APL stat until the end of its next activation,\nand inflict 2D3+3 damage on it (or D3+6 if that marker is wholly within 6\" horizontally of your Storm marker);\nif it isn’t incapacitated, end its action (if any), even if that action’s effects aren’t fulfilled.\nIf it cannot be placed, move it the minimum amount to do so. Note that this operative is ignored for these effects (i.e. it cannot set it off or take damage from that marker).",
       "AP": null,
       "isFactionRule": false
     },
@@ -20643,7 +20651,7 @@
       "abilityId": "IMP-WS-FE-SVE",
       "opTypeId": "IMP-WS-FE",
       "abilityName": "Storm-Veiled Execution",
-      "description": "Whenever this operative is wholly within your STORM:\n- It can perform the Guard action regardless of the killzone (see close quarters rules, Kill Team Core Book).\n- It can perform the Guard action while it has a Conceal order, but if it does, it cannot perform more than one Shoot action for the rest of the turning point (i.e. it cannot Shoot both during the interruption and during counteract).",
+      "description": "Whenever this operative is wholly within your STORM:\n- It can perform the Guard action regardless of the killzone (see close quarters rules, Kill Team Core Book).\n- It can perform the Guard action while it has a Conceal order.",
       "AP": null,
       "isFactionRule": false
     },
@@ -29189,7 +29197,7 @@
       "seq": 1,
       "ployType": "S",
       "ployName": "Cloaked By The Storm",
-      "description": "Whenever an operative is shooting a friendly WOLF SCOUT operative that’s within your STORM, you can re-roll one of your defence dice.",
+      "description": "Whenever an operative is shooting a friendly WOLF SCOUT operative that’s wholly within your STORM, you can re-roll one of your defence dice.",
       "effects": ""
     },
     {
@@ -30116,7 +30124,7 @@
       "seq": 2,
       "ployType": "S",
       "ployName": "Tempestuous Wrath",
-      "description": "Whenever a friendly WOLF SCOUT operative is fighting or retaliating, if it’s within your STORM or was within your STORM at the start of the activation, its melee weapons have the Balanced weapon rule.",
+      "description": "Whenever a friendly WOLF SCOUT operative is fighting or retaliating, if it’s wholly within your STORM or was wholly within your STORM at the start of the activation, its melee weapons have the Balanced weapon rule.",
       "effects": ""
     },
     {
@@ -30251,7 +30259,7 @@
       "seq": 3,
       "ployType": "S",
       "ployName": "Storm's Bite",
-      "description": "Whenever a friendly WOLF SCOUT operative is fighting against an enemy operative that is within your STORM, subtract 1 from the Atk stat of that enemy operative's melee weapons (to a minimum of 3).",
+      "description": "Whenever a friendly WOLF SCOUT operative is fighting against an enemy operative that is wholly within your STORM, subtract 1 from the Atk stat of that enemy operative's melee weapons (to a minimum of 3).",
       "effects": ""
     },
     {
@@ -54204,7 +54212,7 @@
       "ATK": "4",
       "HIT": "3+",
       "DMG": "6/7",
-      "WR": "Heavy (Dash only), Prc 2"
+      "WR": "Hvy(Dash), Prc 2"
     },
     {
       "wepprofileId": "SPEC-NPO-DRU-KAB-SC-0",
@@ -54214,7 +54222,7 @@
       "ATK": "5",
       "HIT": "3+",
       "DMG": "3/5",
-      "WR": "Heavy (Dash only), Lethal 5+"
+      "WR": "Hvy(Dash), Lethal 5+"
     },
     {
       "wepprofileId": "SPEC-NPO-DRU-KAB-SH-0",
@@ -54404,7 +54412,7 @@
       "ATK": "4",
       "HIT": "4+",
       "DMG": "4/5",
-      "WR": "Heavy (Dash only)"
+      "WR": "Hvy(Dash)"
     },
     {
       "wepprofileId": "SPEC-NPO-GSC-NHY-ML-0",
@@ -54414,7 +54422,7 @@
       "ATK": "5",
       "HIT": "4+",
       "DMG": "5/6",
-      "WR": "Heavy (Dash only)"
+      "WR": "Hvy(Dash)"
     },
     {
       "wepprofileId": "SPEC-NPO-GSC-NHY-SC-0",
@@ -54424,7 +54432,7 @@
       "ATK": "6",
       "HIT": "4+",
       "DMG": "2/2",
-      "WR": "Blast 1\", Heavy (Dash only), Stun"
+      "WR": "Blast 1\", Hvy(Dash), Stun"
     },
     {
       "wepprofileId": "SPEC-NPO-GSC-NHY-SG-0",
@@ -54474,7 +54482,7 @@
       "ATK": "4",
       "HIT": "3+",
       "DMG": "4/5",
-      "WR": "Heavy (Dash only), PrcCrit1"
+      "WR": "Hvy(Dash), PrcCrit1"
     },
     {
       "wepprofileId": "SPEC-NPO-IMP-BST-HF-0",
@@ -54484,7 +54492,7 @@
       "ATK": "4",
       "HIT": "2+",
       "DMG": "3/3",
-      "WR": "Rng8\", Heavy (Dash only), Sat, Tor2\""
+      "WR": "Rng8\", Hvy(Dash), Sat, Tor2\""
     },
     {
       "wepprofileId": "SPEC-NPO-IMP-BST-MG-0",
@@ -54744,7 +54752,7 @@
       "ATK": "4",
       "HIT": "4+",
       "DMG": "4/2",
-      "WR": "Dev 3, Heavy (Dash only), Prc 2"
+      "WR": "Dev 3, Hvy(Dash), Prc 2"
     },
     {
       "wepprofileId": "SPEC-NPO-MM-HVY-FA-0",
@@ -62254,7 +62262,7 @@
       "ATK": "4",
       "HIT": "3+",
       "DMG": "3/5",
-      "WR": "Heavy (Dash only), Lethal 5+"
+      "WR": "Hvy(Dash), Lethal 5+"
     },
     {
       "wepprofileId": "SPEC-NPO-GSC-NHY-GL-1",
@@ -62274,7 +62282,7 @@
       "ATK": "5",
       "HIT": "4+",
       "DMG": "4/5",
-      "WR": "Heavy (Dash only)"
+      "WR": "Hvy(Dash)"
     },
     {
       "wepprofileId": "SPEC-NPO-GSC-NHY-SC-1",
@@ -62284,7 +62292,7 @@
       "ATK": "4",
       "HIT": "3+",
       "DMG": "4/4",
-      "WR": "Rng6\", Heavy (Dash only), PrcCrit1, Stun"
+      "WR": "Rng6\", Hvy(Dash), PrcCrit1, Stun"
     },
     {
       "wepprofileId": "SPEC-NPO-IMP-BST-HB-1",
@@ -62294,7 +62302,7 @@
       "ATK": "5",
       "HIT": "3+",
       "DMG": "4/5",
-      "WR": "Heavy (Dash only), PrcCrit1, Sat, Tor1\""
+      "WR": "Hvy(Dash), PrcCrit1, Sat, Tor1\""
     },
     {
       "wepprofileId": "SPEC-NPO-IMP-CST-GL-1",
@@ -63977,7 +63985,6 @@
   "users": [
     {
       "userId": "prebuilt",
-      "email": "",
       "userName": "KTDash",
       "password": "NoSuchPasswordCannotLogIn",
       "isPrivate": false,

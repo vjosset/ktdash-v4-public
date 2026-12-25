@@ -89,7 +89,6 @@ async function exportCoreData() {
     // valid hash, so nobody can log in as a seeded user.
     const seedUsers = users.map((user) => ({
       ...user,
-      email: '',
       password: '!',
     }))
 
