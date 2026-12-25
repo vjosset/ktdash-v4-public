@@ -241,6 +241,26 @@ export class OpService {
     return await this.getOp(data.opId)
   }
 
+  // For copying ops in bulk. The caller loads the finished roster, so nothing is returned.
+  static async createOps(ops: Partial<Op>[]): Promise<void> {
+    if (ops.length === 0) return
+    await this.repository.createOps(ops.map((op) => ({ ...op, opId: genId() })))
+  }
+
+  // Update without loading the op back - for callers that go on to load the roster
+  static async updateOpRow(opId: string, data: Partial<Op>): Promise<void> {
+    await this.repository.updateOp(opId, data)
+  }
+
+  static async updateOpRows(updates: Array<{ opId: string, data: Partial<Op> }>): Promise<void> {
+    if (updates.length === 0) return
+    await this.repository.updateOps(updates)
+  }
+
+  static async countOps(rosterId: string): Promise<number> {
+    return (await this.repository.getOpSeqRows(rosterId)).length
+  }
+
   static async updateOp(opId: string, data: Partial<Op>): Promise<Op | null> {
     await this.repository.updateOp(opId, data)
     return await this.getOp(opId)
@@ -262,7 +282,7 @@ export class OpService {
     if (!roster) throw new Error('Roster not found')
 
     // Update DB first (don't wait for file system to succeed)
-    await this.updateOp(opId, { hasCustomPortrait: false, portraitUpdatedAt: new Date() })
+    await this.updateOpRow(opId, { hasCustomPortrait: false, portraitUpdatedAt: new Date() })
 
     try {
       const uploadDir = process.env.UPLOADS_DIR!
@@ -280,17 +300,29 @@ export class OpService {
     }
   }
 
-  static async fixOpSeqs(rosterId: string): Promise<void> {
-    if (!rosterId) throw new Error('Missing rosterId')
-    const roster = await RosterService.getRoster(rosterId)
+  /*
+    Move ops within a roster. With normalize, all of the roster's ops are then
+    renumbered 1..N. Only writes the ops whose seq changes. Returns false if any
+    of the ops isn't in this roster.
+  */
+  static async reorderOps(rosterId: string, updates: Array<{ opId: string, seq: number }>, normalize: boolean): Promise<boolean> {
+    const rows = await this.repository.getOpSeqRows(rosterId)
+    const oldSeqs = new Map(rows.map((row) => [row.opId, row.seq]))
+    if (updates.some(({ opId }) => !oldSeqs.has(opId))) return false
 
-    if (!roster || !roster.ops) return
+    const newSeqs = new Map(oldSeqs)
+    updates.forEach(({ opId, seq }) => newSeqs.set(opId, seq))
 
-    // Reindex seq densely as 1..N in current seq order
-    await Promise.all(
-      roster.ops.map((op, idx) =>
-        this.repository.updateOp(op.opId, { seq: idx + 1 })
-      )
+    if (normalize) {
+      const sorted = [...newSeqs].sort(([, a], [, b]) => a - b)
+      sorted.forEach(([opId], idx) => newSeqs.set(opId, idx + 1))
+    }
+
+    await this.updateOpRows(
+      [...newSeqs]
+        .filter(([opId, seq]) => seq !== oldSeqs.get(opId))
+        .map(([opId, seq]) => ({ opId, data: { seq } }))
     )
+    return true
   }
 }

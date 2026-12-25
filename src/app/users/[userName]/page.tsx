@@ -6,13 +6,19 @@ import { getRosterPortraitUrl } from '@/lib/utils/imageUrls'
 import { BattleService, UserService } from '@/services'
 import { getAuthSession } from '@/src/lib/auth'
 import { notFound } from 'next/navigation'
+import { cache } from 'react'
 import UserPageClient from './UserPageClient'
 export const revalidate = 60
 
+// generateMetadata and the page share one load per request
+const getUser = cache(async (userName: string) => {
+  const session = await getAuthSession()
+  return UserService.getUserByUsername(userName, { viewerUserId: session?.user?.userId })
+})
+
 export async function generateMetadata({ params }: { params: Promise<{ userName: string }> }) {
   const { userName } = await params
-  const session = await getAuthSession()
-  const user = await UserService.getUserByUsername(userName, { viewerUserId: session?.user?.userId })
+  const user = await getUser(userName)
 
   if (!user) {
     return {
@@ -53,7 +59,7 @@ export default async function UserPage({ params, searchParams }: { params: Promi
 
   const session = await getAuthSession()
 
-  const user = await UserService.getUserByUsername(userName, { viewerUserId: session?.user?.userId })
+  const user = await getUser(userName)
 
   if (!user) return notFound()
 

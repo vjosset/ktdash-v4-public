@@ -20,17 +20,9 @@ export async function POST(req: Request) {
   }
 
   try {
-    for (var update of updates) {
-      // Check if the user is allowed to update this roster
-      const roster = await RosterService.getRosterRow(update.rosterId)
-      if (!roster) {
-        return new NextResponse('Roster not found', { status: 404 })
-      }
-      if (roster.userId !== session.user.userId) {
-        return new NextResponse('Forbidden', { status: 403 })
-      }
-      // Update the roster order
-      await RosterService.updateRoster(update.rosterId, {seq: update.seq})
+    const errorStatus = await RosterService.reorderRosters(session.user.userId, updates)
+    if (errorStatus) {
+      return new NextResponse(errorStatus === 404 ? 'Roster not found' : 'Forbidden', { status: errorStatus })
     }
     return new NextResponse('OK', { status: 200 })
   } catch (err) {

@@ -127,29 +127,32 @@ export class RosterService {
   }
 
   static async createRoster(data: Partial<Roster>): Promise<Roster | null> {
+    const rosterId = await this.createRosterRow(data)
+    return await this.getRoster(rosterId)
+  }
+
+  // Create without loading the roster back. Returns the new roster's ID.
+  private static async createRosterRow(data: Partial<Roster>): Promise<string> {
     data.rosterId = genId()
 
     // Always make the new roster the first one in the user's list
     data.seq = -1
     const raw = await this.repository.createRoster(data)
     if (!raw) throw new Error('Failed to create roster')
-  
+
     // Reorder/re-seq the user's rosters
     await UserService.fixRosterSeqs(data.userId)
 
-    // Done -  Return latest version of the new roster
-    return await this.getRoster(data.rosterId)
+    return data.rosterId
   }
 
   static async updateRoster(rosterId: string, data: Partial<Roster>): Promise<Roster | null> {
-    // Get original roster's state
-    const originalRoster = await this.getRosterRow(rosterId)
-
     // Reset op activation if this is the next Turn
-    const resetRosterActivation = !!data.turn && data.turn > originalRoster.turn
-    if (resetRosterActivation) {
-      // Next turn - Reset op activation and roster TOs
-      await this.resetRosterActivation(rosterId)
+    if (data.turn) {
+      const originalRoster = await this.getRosterRow(rosterId)
+      if (data.turn > originalRoster.turn) {
+        await this.repository.resetRosterActivation(rosterId)
+      }
     }
 
     // Apply updates
@@ -178,22 +181,20 @@ export class RosterService {
     await UserService.fixRosterSeqs(roster.userId)
   }
 
-  static async resetRosterActivation(rosterId: string): Promise<Roster | null> {
-    await this.repository.resetRosterActivation(rosterId)
-    return await this.getRoster(rosterId)
-  }
+  /*
+    Set the display order of a user's rosters. Only writes the ones that move.
+    Returns an error status if any roster is missing or belongs to someone else.
+  */
+  static async reorderRosters(userId: string, updates: Array<{ rosterId: string, seq: number }>): Promise<404 | 403 | null> {
+    const rows = await this.repository.getRosterSeqRows(updates.map((update) => update.rosterId))
+    const rowsById = new Map(rows.map((row) => [row.rosterId, row]))
 
-  static async updateRosterTurn(rosterId: string, turn: number): Promise<Roster | null> {
-    const roster = await this.getRoster(rosterId)
-    if (!roster) throw new Error('Roster not found')
+    if (updates.some(({ rosterId }) => !rowsById.has(rosterId))) return 404
+    if (rows.some((row) => row.userId !== userId)) return 403
 
-    const resetRosterActivation = turn > roster.turn
-    if (resetRosterActivation) {
-      // Next turn - Reset op activation
-      await this.resetRosterActivation(rosterId)
-    }
-
-    return await this.getRoster(rosterId)
+    const changed = updates.filter(({ rosterId, seq }) => rowsById.get(rosterId).seq !== seq)
+    if (changed.length > 0) await this.repository.updateRosterSeqs(changed)
+    return null
   }
 
   static async resetRoster(rosterId: string): Promise<Roster | null> {
@@ -209,43 +210,27 @@ export class RosterService {
     })
 
     // Reset all ops' activation and currWOUNDS
-    await Promise.all(roster.ops.map(async op => {
-      // Op's wounds should already be updated if needed in getRoster which calls buildOpStats to apply mods
-      const newCurrWOUNDS = op.WOUNDS
-      await OpService.updateOp(op.opId, { currWOUNDS: newCurrWOUNDS, isActivated: false})
-    }))
+    // Op's wounds should already be updated if needed in getRoster which calls buildOpStats to apply mods
+    await OpService.updateOpRows(
+      roster.ops
+        .filter((op) => op.isActivated || op.currWOUNDS !== op.WOUNDS)
+        .map((op) => ({ opId: op.opId, data: { currWOUNDS: op.WOUNDS, isActivated: false } }))
+    )
 
     // Return the updated roster
     return await this.getRoster(rosterId)
   }
 
   static async cloneRoster(sourceRosterId: string, destUserId: string, destRosterName: string): Promise<Roster | null> {
-    // Get Roster to clone
-    const sourceRosterRow = await RosterService.getRosterRow(sourceRosterId)
-    if (!sourceRosterRow) return null
-    
-    // Get the full roster
+    // Get the full roster to clone
     const sourceRoster = await RosterService.getRoster(sourceRosterId)
     if (!sourceRoster) return null
-    
-    // Prepare a deep-copy clone of the roster
-    const newRoster = JSON.parse(JSON.stringify(sourceRoster))
-
-    // Update its fields
-    newRoster.userId = destUserId
-    newRoster.name = destRosterName
-
-    // Prepare the ops
-    for(const op of newRoster.ops) {
-      op.rosterId = newRoster.rosterId
-      op.opId = genId()
-    }
 
     const newRosterRow = {
       userId: destUserId,
-      killteamId: newRoster.killteamId,
+      killteamId: sourceRoster.killteamId,
       seq: -1,
-      rosterName: newRoster.name,
+      rosterName: destRosterName,
       turn: 1,
       VP: 0,
       CP: 3,
@@ -260,45 +245,26 @@ export class RosterService {
     if (sourceRoster.userId != destUserId) {
       // Imported from another user - Increment import count
       this.incrementRosterImportCount(sourceRosterId)
-    } else {
-      // Self-clone - Set a name for the roster
-      newRosterRow.rosterName + ' - Copy'
     }
 
     // Now create the roster and its ops
-    const createdRoster = await RosterService.createRoster(newRosterRow)
-    if (!createdRoster) {
-      return null
-    }
-    
-    // Create all the ops
-    for(const op of newRoster.ops) {
-      const opRow = {
-        opId: op.opId, // This gets overwritten by createOp()
-        rosterId: createdRoster.rosterId,
-        opName: op.opName,
-        opTypeId: op.opTypeId,
-        seq: op.seq,
-        wepIds: op.wepIds,
-        optionIds: op.optionIds,
-        currWOUNDS: op.WOUNDS,
-        isActivated: false,
-        opOrder: op.opOrder,
-        hasCustomPortrait: false,
-        description: op.description
-      }
-      await OpService.createOp(opRow)
-    }
+    const newRosterId = await this.createRosterRow(newRosterRow)
+
+    await OpService.createOps(sourceRoster.ops.map((op) => ({
+      rosterId: newRosterId,
+      opName: op.opName,
+      opTypeId: op.opTypeId,
+      seq: op.seq,
+      wepIds: op.wepIds,
+      optionIds: op.optionIds,
+      currWOUNDS: op.WOUNDS,
+      description: op.description
+    })))
 
     // Get the finalized roster with all its stuff
-    const finalRoster = await RosterService.getRoster(createdRoster.rosterId)
-
-    if (!finalRoster) return null
-
-    // Done
-    return finalRoster
+    return await RosterService.getRoster(newRosterId)
   }
-  
+
   static async deleteRosterPortrait(rosterId: string): Promise<Roster | null> {
     const roster = await this.getRosterRow(rosterId)
     if (!roster) throw new Error('Roster not found')

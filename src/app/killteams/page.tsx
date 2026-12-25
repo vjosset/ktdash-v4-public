@@ -4,6 +4,13 @@ import { authOptions } from '@/lib/auth'
 import { generatePageMetadata } from '@/lib/utils/generateMetadata'
 import { BattleService, KillteamService } from '@/services'
 import { getServerSession } from 'next-auth'
+import { cache } from 'react'
+
+// generateMetadata and the page share one load per request when they need the same list
+const getKillteams = cache(async (scope: 'all' | 'standard' | 'homebrew') => {
+  const session = await getServerSession(authOptions)
+  return KillteamService.getAllKillteams(scope, { userId: session?.user?.userId })
+})
 
 type TabOption = 'standard' | 'homebrew' | 'stats'
 
@@ -21,7 +28,7 @@ export async function generateMetadata(
   const tab = parseTab(sp?.tab)
 
   // Keep metadata light: use standard killteams for hero images
-  const killteams = await KillteamService.getAllKillteams('standard')
+  const killteams = await getKillteams('standard')
 
   if (!killteams || killteams.length === 0) return {}
 
@@ -51,10 +58,8 @@ export default async function KillteamsPage(
 ) {
   const sp = await searchParams
   const tab = parseTab(sp?.tab)
-  const session = await getServerSession(authOptions)
-
   const scope = tab === 'homebrew' ? 'homebrew' : tab === 'standard' ? 'standard' : 'all'
-  const killteams = await KillteamService.getAllKillteams(scope, { userId: session?.user?.userId })
+  const killteams = await getKillteams(scope)
 
   // Only queried for the tab that shows it - the page re-renders per tab anyway
   const battlesEnabled = process.env.NEXT_PUBLIC_ENABLE_BATTLES === 'true'
