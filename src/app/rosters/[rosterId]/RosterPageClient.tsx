@@ -5,6 +5,7 @@ import AddOpForm from '@/components/op/AddOpForm'
 import OpCard from '@/components/op/OpCard'
 import BattlesTab from '@/components/roster/BattlesTab'
 import EditRosterForm from '@/components/roster/EditRosterForm'
+import PrintOptionsModal, { DEFAULT_PRINT_OPTIONS, loadPrintOptions, PrintOptions } from '@/components/roster/PrintOptionsModal'
 import RosterCardMenu from '@/components/roster/RosterCardMenu'
 import RosterEquipment from '@/components/roster/RosterEquipment'
 import RosterOps from '@/components/roster/RosterOps'
@@ -18,7 +19,7 @@ import PageTitle from '@/components/ui/PageTitle'
 import { GAME } from '@/lib/config/game_config'
 import { getSetting } from '@/lib/settings'
 import { getOpPortraitUrl, getRosterPortraitUrl, toEpochMs } from '@/lib/utils/imageUrls'
-import { getTacOps } from '@/lib/utils/operations'
+import { getCritOps, getTacOps } from '@/lib/utils/operations'
 import { showInfoModal } from '@/lib/utils/showInfoModal'
 import { getRosterRepeatedAbilitiesAndOptions } from '@/lib/utils/utils'
 import { WeaponRule } from '@/lib/utils/weaponRules'
@@ -99,6 +100,12 @@ export default function RosterPageClient({
   const [carouselStartIndex, setCarouselStartIndex] = useState(0)
   const [showDeploymentModal, setShowDeploymentModal] = useState(false)
   const [showHelpModal, setShowHelpModal] = useState(false)
+  const [showPrintModal, setShowPrintModal] = useState(false)
+  // Start from the defaults so server and client render the same print-only markup;
+  // saved choices are loaded when the print dialog opens
+  const [printOptions, setPrintOptions] = useState<PrintOptions>(DEFAULT_PRINT_OPTIONS)
+  // Crit/Tac op titles chosen on the Ops tab (kept in localStorage by RosterOps)
+  const [selectedOpTitles, setSelectedOpTitles] = useState<{ crit: string, tac: string }>({ crit: '', tac: '' })
 
   // Automatically show the Roster Help content the first time a user looks at one of their Rosters
   // Maintain "seen" state in localStorage
@@ -118,12 +125,33 @@ export default function RosterPageClient({
   // Get operative unique abilities and options
   const { abilities: rosterAbilities, options: rosterOptions } = getRosterRepeatedAbilitiesAndOptions(roster ?? undefined)
   
-  // Get non-Universal equipment
-  const printEquipment = roster.killteam?.equipments.filter((eq) => eq.killteamId != null)
+  // Equipment, filtered by the chosen print options
+  const rosterEqIds = roster.eqIds?.split(',').filter(Boolean) ?? []
+  const printEquipment = printOptions.equipment
+    ? (roster.killteam?.equipments ?? []).filter((eq) => {
+      // Selected equipment prints whatever its source; otherwise filter by faction/universal
+      if (printOptions.equipmentSelectedOnly) return rosterEqIds.includes(eq.eqId)
+      return eq.killteamId != null ? printOptions.equipmentFaction : printOptions.equipmentUniversal
+    })
+    : []
 
-  // Get TacOps
+  const printPloys = printOptions.ploys ? (roster.killteam?.ploys ?? []) : []
+
+  // Ops: either every Tac Op for the team's archetypes, or just the ops picked on the Ops tab
   const tacOps = getTacOps(getSetting('tacOps'))
-  const printTacOps = tacOps.filter((op) => roster?.killteam?.archetypes?.includes(op.archetype))
+  const critOps = getCritOps(getSetting('critOps'))
+  const teamTacOps = tacOps.filter((op) => roster?.killteam?.archetypes?.includes(op.archetype))
+  const selectedOps = [
+    ...critOps.filter((op) => op.title === selectedOpTitles.crit).map((op) => ({ ...op, label: 'Crit Op' })),
+    ...teamTacOps.filter((op) => op.title === selectedOpTitles.tac).map((op) => ({ ...op, label: `Tac Op - ${op.archetype}` })),
+  ]
+  const printOps = !printOptions.ops
+    ? []
+    : printOptions.opsSelectedOnly
+      ? selectedOps
+      : teamTacOps.map((op) => ({ ...op, label: op.archetype }))
+
+  const hasPrintExtras = printEquipment.length + printPloys.length + printOps.length > 0
 
   useEffect(() => {
     setOps(roster.ops ?? [])
@@ -251,15 +279,31 @@ export default function RosterPageClient({
   const handleResetClick = () => { setShowResetModal(true)}
 
   const handleRosterPrint = () => {
-    // Close any open dialogs so they don't end up in the printed output.
-    // The Headless UI menu closes itself on item click, but that unmount only
-    // happens on the next React commit - print after a paint so the DOM is clean.
+    // Close any other dialogs, then ask what to include
     setShowHelpModal(false)
     setShowResetModal(false)
     setShowEditRosterModal(false)
     setShowDeploymentModal(false)
     setCarouselIsOpen(false)
 
+    setPrintOptions(loadPrintOptions())
+    try {
+      setSelectedOpTitles({
+        crit: localStorage.getItem('selectedCritOpTitle') || '',
+        tac: localStorage.getItem('selectedTacOpTitle') || '',
+      })
+    } catch {
+      setSelectedOpTitles({ crit: '', tac: '' })
+    }
+    setShowPrintModal(true)
+  }
+
+  const confirmRosterPrint = (options: PrintOptions) => {
+    setPrintOptions(options)
+    setShowPrintModal(false)
+
+    // The dialog unmounts and the chosen sections render on the next React commit -
+    // print after a paint so the DOM is clean.
     requestAnimationFrame(() => {
       requestAnimationFrame(() => window.print())
     })
@@ -465,7 +509,7 @@ export default function RosterPageClient({
                 className="cursor-pointer items-center p-0 noprint"
                 title="Print"
                 aria-label="Print"
-                onClick={() => window.print()}
+                onClick={handleRosterPrint}
               >
                 <FiPrinter />
               </Button>
@@ -507,7 +551,7 @@ export default function RosterPageClient({
         </div>
 
         {/* Summary of abilities */}
-        {(rosterAbilities.length + rosterOptions.length > 0) && (
+        {printOptions.operatives && (rosterAbilities.length + rosterOptions.length > 0) && (
           <div>
             <h5>Common Abilities and Options</h5>
             <div className="mt-2 overflow-hidden">
@@ -634,8 +678,14 @@ export default function RosterPageClient({
         
         {/* Tab Content */}
         <div className="leading-relaxed px-1">
-          {/* Operatives - always printed regardless of the current tab; other tabs are excluded from print */}
-          <div className={tab === 'operatives' ? 'block' : 'hidden print:block'} style={{ pageBreakBefore: 'always'}}>
+          {/* Operatives - printed regardless of the current tab when chosen in the print options; other tabs are excluded from print */}
+          <div
+            className={clsx(
+              tab === 'operatives' ? 'block' : 'hidden',
+              printOptions.operatives ? 'print:block' : 'print:hidden'
+            )}
+            style={{ pageBreakBefore: 'always'}}
+          >
             <h3 className="font-title text-main text-center printonly mb-2">Operatives</h3>
             {isOwner && (
               <div className="flex justify-between items-center mb-2 noprint">
@@ -697,7 +747,11 @@ export default function RosterPageClient({
 
               {/* Reserves Section */}
               {ops.some(op => !op.isDeployed) && (
-                <div className="noprint grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+                <div className={clsx(
+                  'grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
+                  // Reserves print only when "All operatives" is chosen
+                  (!printOptions.operatives || printOptions.operativesSelectedOnly) && 'noprint'
+                )}>
                   <h4 className="col-span-full text-muted tracking-wide mt-2">
                     Reserves
                   </h4>
@@ -805,62 +859,84 @@ export default function RosterPageClient({
           </div>
         </div>
 
-        {/* Additonal Info for Print */}
-        <div className="printonly section" style={{ zoom: '110%', pageBreakBefore: 'always' }}>
-          {/* Equipment (excluding Universal) */}
-          <div className="section mb-4">
-            <h3 className="font-title text-main text-center">Equipment</h3>
-            <div className="columns-2">
-              {printEquipment?.map((eq) => {
-                return (
-                  <div key={eq.eqId} className="section border border-border rounded p-1 m-1">
-                    <h5>{eq.eqName}</h5>
-                    <Markdown>
-                      {eq.description}
-                    </Markdown>
-                  </div>
-                )
-              })}
-            </div>
+        {/* Additonal Info for Print - sections chosen in the print options */}
+        {hasPrintExtras && (
+          <div className="printonly section" style={{ zoom: '110%', pageBreakBefore: 'always' }}>
+            {/* Equipment */}
+            {printEquipment.length > 0 && (
+              <div className="section mb-4">
+                <h3 className="font-title text-main text-center">Equipment</h3>
+                <div className="columns-2">
+                  {printEquipment.map((eq) => {
+                    return (
+                      <div key={eq.eqId} className="section border border-border rounded p-1 m-1">
+                        <h5>{eq.eqName}</h5>
+                        {eq.killteamId == null && <em className="text-sm">Universal Equipment</em>}
+                        <Markdown>
+                          {eq.description}
+                        </Markdown>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
+  
+            {/* Ploys */}
+            {printPloys.length > 0 && (
+              <div className="section mb-4">
+                <h3 className="font-title text-main text-center">Ploys</h3>
+                <div className="columns-2">
+                  {printPloys.map((ploy) => {
+                    return (
+                      <div key={ploy.ployId} className="section border border-border rounded p-1 m-1">
+                        <h5>{ploy.ployName}</h5>
+                        <em className="text-sm">{ploy.ployType == 'S' ? 'Strategy ' : 'Firefight '} Ploy</em>
+                        <Markdown>
+                          {ploy.description}
+                        </Markdown>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
+  
+            {/* Ops */}
+            {printOps.length > 0 && (
+              <div className="section">
+                <h3 className="font-title text-main text-center">{printOptions.opsSelectedOnly ? 'Crit & Tac Ops' : 'Tac Ops'}</h3>
+                <div className="columns-2">
+                  {printOps.map((op) => {
+                    return (
+                      <div key={`${op.label}_${op.title}`} className="section border border-border rounded p-1 m-1">
+                        <h5>{op.title}</h5>
+                        <em className="text-sm">{op.label}</em>
+                        <Markdown>
+                          {op.description}
+                        </Markdown>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
           </div>
+        )}
 
-          {/* Ploys */}
-          <div className="section mb-4">
-            <h3 className="font-title text-main text-center">Ploys</h3>
-            <div className="columns-2">
-              {roster.killteam?.ploys?.map((ploy) => {
-                return (
-                  <div key={ploy.ployId} className="section border border-border rounded p-1 m-1">
-                    <h5>{ploy.ployName}</h5>
-                    <em className="text-sm">{ploy.ployType == 'S' ? 'Strategy ' : 'Firefight '} Ploy</em>
-                    <Markdown>
-                      {ploy.description}
-                    </Markdown>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
+        {showPrintModal && (
+          <PrintOptionsModal
+            initialOptions={printOptions}
+            totalOperativeCount={ops.length}
+            selectedOperativeCount={ops.filter((op) => op.isDeployed).length}
+            selectedEquipmentCount={rosterEqIds.length}
+            selectedOpsCount={selectedOps.length}
+            canPrintSelectedOps={isOwner}
+            onPrint={confirmRosterPrint}
+            onClose={() => setShowPrintModal(false)}
+          />
+        )}
 
-          {/* TacOps */}
-          <div className="section">
-            <h3 className="font-title text-main text-center">Tac Ops</h3>
-            <div className="columns-2">
-              {printTacOps?.map((op) => {
-                return (
-                  <div key={op.title} className="section border border-border rounded p-1 m-1">
-                    <h5>{op.title}</h5>
-                    <em className="text-sm">{op.archetype}</em>
-                    <Markdown>
-                      {op.description}
-                    </Markdown>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-        </div>
-        
         {showHelpModal && (
           <Modal title="Using Your Roster" onClose={() => setShowHelpModal(false)}>
             <RosterHelpContent />
