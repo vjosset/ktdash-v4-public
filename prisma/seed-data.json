@@ -41255,6 +41255,14 @@
       "isDefault": true
     },
     {
+      "wepId": "TYR-BBRO-SAP-FRAG",
+      "opTypeId": "TYR-BBRO-SAP",
+      "seq": 3,
+      "wepName": "Frag Grenade",
+      "wepType": "E",
+      "isDefault": true
+    },
+    {
       "wepId": "TYR-BBRO-MED-GN",
       "opTypeId": "TYR-BBRO-MED",
       "seq": 3,
@@ -42013,6 +42021,14 @@
       "wepName": "Bayonet",
       "wepType": "M",
       "isDefault": false
+    },
+    {
+      "wepId": "TYR-BBRO-SAP-KRAK",
+      "opTypeId": "TYR-BBRO-SAP",
+      "seq": 4,
+      "wepName": "Krak Grenade",
+      "wepType": "E",
+      "isDefault": true
     },
     {
       "wepId": "TYR-BBRO-GNR-PG",
@@ -56393,6 +56409,26 @@
       "HIT": "3+",
       "DMG": "4/6",
       "WR": "Rng 3\", Blast 2\", HVY(Repos), Lim1, Prc1, Sat"
+    },
+    {
+      "wepprofileId": "TYR-BBRO-SAP-FRAG-0",
+      "wepId": "TYR-BBRO-SAP-FRAG",
+      "seq": 0,
+      "profileName": "",
+      "ATK": "4",
+      "HIT": "3+",
+      "DMG": "2/4",
+      "WR": "Rng 6\", Blast 2\", Sat"
+    },
+    {
+      "wepprofileId": "TYR-BBRO-SAP-KRAK-0",
+      "wepId": "TYR-BBRO-SAP-KRAK",
+      "seq": 0,
+      "profileName": "",
+      "ATK": "4",
+      "HIT": "3+",
+      "DMG": "4/5",
+      "WR": "Rng 6\", Prc1, Sat"
     },
     {
       "wepprofileId": "TYR-BBRO-SNP-F-0",
