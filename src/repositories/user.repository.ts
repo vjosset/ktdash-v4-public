@@ -2,6 +2,16 @@ import type { RosterIdentity } from '@/types'
 import type { User } from '@prisma/client'
 import { BaseRepository } from './base.repository'
 
+// Next.js may pass the URL-encoded param without decoding it first. A malformed
+// escape such as %E0 makes decodeURIComponent throw: fall back to the raw name.
+function decodeUserName(userName: string): string {
+  try {
+    return decodeURIComponent(userName)
+  } catch {
+    return userName
+  }
+}
+
 export class UserRepository extends BaseRepository {
   /*
     A player's rosters as identities, in their own display order. Deliberately
@@ -11,7 +21,7 @@ export class UserRepository extends BaseRepository {
   async getRosterIdentitiesByUserName(userName: string): Promise<RosterIdentity[] | null> {
     // findFirst rather than findUnique, matching getUserByUsername below
     const user = await this.prisma.user.findFirst({
-      where: { userName: decodeURIComponent(userName) },
+      where: { userName: decodeUserName(userName) },
       select: {
         userId: true,
         userName: true,
@@ -51,7 +61,7 @@ export class UserRepository extends BaseRepository {
     return new Set(rows.map(row => row.userId))
   }
 
-  async getUserRow(userId: string): Promise<User | null> {
+  async getUserRow(userId: string): Promise<Omit<User, 'password'> | null> {
     return this.prisma.user.findUnique({
       where: { userId }
     })
@@ -77,8 +87,7 @@ export class UserRepository extends BaseRepository {
 
   async getUserByUsername(userName: string) {
     // Use findFirst instead of findUnique because findFirst uses case-sensitive matching
-    // Decode in case Next.js passes the URL-encoded param without decoding it first
-    const decoded = decodeURIComponent(userName)
+    const decoded = decodeUserName(userName)
     return this.prisma.user.findFirst({
       where: { userName: decoded },
       include: {

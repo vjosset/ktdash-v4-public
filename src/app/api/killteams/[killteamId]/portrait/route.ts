@@ -3,14 +3,13 @@ export const runtime = 'nodejs';
 import { getAuthSession } from '@/lib/auth';
 import { GAME, PORTRAIT_SIZE, PORTRAIT_THUMB_SIZE } from '@/lib/config/game_config';
 import { prisma } from '@/lib/prisma';
-import { resizeImageToWebp, saveKillteamImage } from '@/lib/utils/imageProcessing';
+import { isUploadTooLarge, MAX_FILE_SIZE, resizeImageToWebp, saveKillteamImage } from '@/lib/utils/imageProcessing';
 import { sanitizeFileName } from '@/lib/utils/utils';
 import { KillteamService } from '@/services/killteam.service';
 import fs from 'fs/promises';
 import { NextRequest, NextResponse, userAgent } from 'next/server';
 import path from 'path';
 
-const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
 const uploadDir = process.env.UPLOADS_DIR!;
 
 export async function GET(
@@ -63,6 +62,11 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ kil
     // Validate user - Must be logged in
     const session = await getAuthSession();
     if (!session?.user) return new NextResponse('Unauthorized', { status: 401 });
+
+    // Reject oversized uploads before reading them
+    if (isUploadTooLarge(req)) {
+      return NextResponse.json({ error: 'File too large' }, { status: 413 });
+    }
 
     // Parse form data
     const formData = await req.formData();

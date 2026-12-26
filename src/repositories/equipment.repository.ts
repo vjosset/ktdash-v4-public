@@ -12,7 +12,7 @@ export class EquipmentRepository extends BaseRepository {
   async getNextSeqForKillteam(killteamId: string): Promise<number> {
     const last = await this.prisma.equipment.findFirst({
       where: { killteamId },
-      orderBy: { seq: 'asc' }
+      orderBy: { seq: 'desc' }
     })
     return (last?.seq ?? 0) + 1
   }

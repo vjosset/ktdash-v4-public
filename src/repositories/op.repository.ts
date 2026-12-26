@@ -31,7 +31,9 @@ export class OpRepository extends BaseRepository {
                 { seq: 'asc' },
               ]
             },
-            abilities: true,
+            abilities: {
+              orderBy: { abilityName: 'asc' }
+            },
           }
         },
       }

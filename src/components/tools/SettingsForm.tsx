@@ -4,7 +4,7 @@ import { Button, Checkbox, Input, Modal, SectionTitle } from '@/components/ui'
 import { useLocalSettings } from '@/hooks/useLocalSettings'
 import { GAME, MIN_PASSWORD_LENGTH } from '@/lib/config/game_config'
 import type { FontFamilySetting } from '@/lib/settings'
-import { signOut, useSession } from 'next-auth/react'
+import { signIn, signOut, useSession } from 'next-auth/react'
 import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import AppVersion from './AppVersion'
@@ -90,7 +90,14 @@ export default function SettingsForm() {
     })
 
     if (res.ok) {
-      toast.success('Password updated')
+      // Password change logs out every existing session, so back in
+      const login = await signIn('credentials', {
+        userName: session.user.userName,
+        password,
+        redirect: false,
+      })
+      if (login?.ok) toast.success('Password updated')
+      else toast.warning('Password updated. Please log in again.')
       setCurrentPassword('')
       setPassword('')
       setConfirmPassword('')
