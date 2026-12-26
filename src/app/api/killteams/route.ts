@@ -16,11 +16,11 @@ export async function GET(req: Request) {
   let scope: KillteamScope = 'standard'
 
   switch (scopeParam) {
-    case 'all':
-      scope = 'all';
-      break;
-    case 'homebrew':
-      scope = 'homebrew'
+  case 'all':
+    scope = 'all'
+    break
+  case 'homebrew':
+    scope = 'homebrew'
   }
 
   if (wantsFull) {
@@ -61,7 +61,7 @@ export async function POST(req: Request) {
   // Enforce per-user cap for homebrew teams
   const userId = session.user.userId
   if (!userId) {
-    return NextResponse.json({ error: "Not logged in" }, { status: 401 })
+    return NextResponse.json({ error: 'Not logged in' }, { status: 401 })
   }
 
   const hbTeams = (await UserService.getUser(userId))?.killteams
@@ -84,8 +84,8 @@ export async function POST(req: Request) {
       return m ? parseInt(m[1], 10) : 0
     })
     .reduce((a, b) => Math.max(a, b), 0)
-  let next = maxN + 1
-  let killteamId = `${prefix}${next}`
+  const next = maxN + 1
+  const killteamId = `${prefix}${next}`
   
   try {
     const created = await KillteamService.createKillteam({

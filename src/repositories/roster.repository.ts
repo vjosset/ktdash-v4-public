@@ -1,7 +1,7 @@
 // @ts-nocheck
-import type { RosterIdentity } from '@/types';
-import type { Roster } from '@prisma/client';
-import { BaseRepository } from './base.repository';
+import type { RosterIdentity } from '@/types'
+import type { Roster } from '@prisma/client'
+import { BaseRepository } from './base.repository'
 
 export class RosterRepository extends BaseRepository {
   async getRosterRow(rosterId: string): Promise<Roster | null> {
@@ -72,7 +72,7 @@ export class RosterRepository extends BaseRepository {
       }
     })
 
-    if (!roster?.killteam) return roster;
+    if (!roster?.killteam) return roster
 
     // Fetch equipments separately to handle the universal ones (killteamid NULL means universal)
     const equipments = await this.prisma.equipment.findMany({
@@ -83,7 +83,7 @@ export class RosterRepository extends BaseRepository {
         ]
       },
       orderBy: { seq: 'asc' }
-    });
+    })
 
     // Inject manually
     return {
@@ -92,7 +92,7 @@ export class RosterRepository extends BaseRepository {
         ...roster.killteam,
         equipments
       }
-    };
+    }
   }
 
   /*
@@ -131,7 +131,7 @@ export class RosterRepository extends BaseRepository {
         user: { isPrivate: false },
       },
       select: { rosterId: true }, // Just get IDs first to reduce payload
-    });
+    })
 
     if (spotlightRosters.length === 0) return null
 

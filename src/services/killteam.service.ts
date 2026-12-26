@@ -21,9 +21,9 @@ export class KillteamService {
     const homebrewIds = rows.filter(row => row?.factionId === 'HBR').map(row => row.killteamId)
     const [summaries, userVotes] = homebrewIds.length
       ? await Promise.all([
-          KillteamVoteService.getSummaries(homebrewIds),
-          options?.userId ? KillteamVoteService.getUserVotes(homebrewIds, options.userId) : {},
-        ])
+        KillteamVoteService.getSummaries(homebrewIds),
+        options?.userId ? KillteamVoteService.getUserVotes(homebrewIds, options.userId) : {},
+      ])
       : [{}, {}]
 
     return rows.map(row => {

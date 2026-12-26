@@ -47,7 +47,7 @@ export async function GET(
     const hbIds = hbTeams.map(t => t.killteamId)
 
     let rankByRosters = null as number | null
-    let rankTotalHomebrew = hbIds.length
+    const rankTotalHomebrew = hbIds.length
 
     if (rankTotalHomebrew > 0) {
       // Group roster counts for all homebrew ids

@@ -19,7 +19,7 @@ export function parseWeaponRules(
   }
 
   // Sort allRules by length (so PrcCrit_ takes precedence over Prc_)
-  allRules = allRules.sort((a, b) => (b.code?.length ?? 0) - (a.code?.length ?? 0));
+  allRules = allRules.sort((a, b) => (b.code?.length ?? 0) - (a.code?.length ?? 0))
   
   // For each token/special passed in
   for (const token of tokens) {

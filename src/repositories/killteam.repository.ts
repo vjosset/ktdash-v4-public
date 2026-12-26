@@ -1,5 +1,5 @@
-import type { Killteam } from '@prisma/client';
-import { BaseRepository } from './base.repository';
+import type { Killteam } from '@prisma/client'
+import { BaseRepository } from './base.repository'
 
 export type KillteamScope = 'all' | 'standard' | 'homebrew';
 
@@ -68,7 +68,7 @@ export class KillteamRepository extends BaseRepository {
       }
     })
 
-    if (!killteam) return null;
+    if (!killteam) return null
 
     // Map prisma `rosters` to domain `spotlightRosters` expected by Killteam model
     const mappedKillteam: any = {
@@ -86,7 +86,7 @@ export class KillteamRepository extends BaseRepository {
         ]
       },
       orderBy: { seq: 'asc' }
-    });
+    })
     mappedKillteam.equipments = equipments
 
     return mappedKillteam
@@ -127,9 +127,9 @@ export class KillteamRepository extends BaseRepository {
         },
       },
       orderBy: [{ seq: 'asc' }, { killteamName: 'asc' }],
-    });
+    })
 
-    return killteams;
+    return killteams
   }
 
   async createKillteam(data: any) {
