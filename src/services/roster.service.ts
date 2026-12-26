@@ -35,7 +35,7 @@ export class RosterService {
 
     // Get the selected equipments for this roster
     roster.equipments = []
-    roster?.killteam?.equipments.map((eq, idx) => {
+    roster?.killteam?.equipments.map((eq) => {
       // Check if this equipment ID is in the current roster's eqIds
       if (roster.eqIds?.includes(eq.eqId)) {
         // This equipment is selected, push a deep-copy clone into the roster's equipments

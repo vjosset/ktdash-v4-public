@@ -13,10 +13,10 @@ type RosterEquipmentProps = {
 }
 
 export default function RosterEquipment({ killteam, roster, onRosterUpdate }: RosterEquipmentProps) {
-  const [rosterEqIds, setRosterEqIds] = useState<string[]>(roster?.eqIds?.split(',').filter(Boolean) ?? []);
+  const [rosterEqIds, setRosterEqIds] = useState<string[]>(roster?.eqIds?.split(',').filter(Boolean) ?? [])
   
   const toggleEquipment = async (eqId: string) => {
-    if (!roster) return;
+    if (!roster) return
     const isSelected = rosterEqIds.includes(eqId)
     const newEqIds = isSelected
       ? rosterEqIds.filter(id => id !== eqId)
@@ -40,8 +40,8 @@ export default function RosterEquipment({ killteam, roster, onRosterUpdate }: Ro
   }
   
   // Map the custom and universal equipments (excluding selected ones if we have a roster object)
-  const bespokeEq = killteam?.equipments.filter((eq) => eq.killteamId != null && !rosterEqIds.includes(eq.eqId));
-  const universalEq = killteam?.equipments.filter((eq) => eq.killteamId == null && !rosterEqIds.includes(eq.eqId));
+  const bespokeEq = killteam?.equipments.filter((eq) => eq.killteamId != null && !rosterEqIds.includes(eq.eqId))
+  const universalEq = killteam?.equipments.filter((eq) => eq.killteamId == null && !rosterEqIds.includes(eq.eqId))
 
   return (
     <div className="max-w-3xl items-center mx-auto">
@@ -68,7 +68,7 @@ export default function RosterEquipment({ killteam, roster, onRosterUpdate }: Ro
             <Markdown>{eq.description || ''}</Markdown>
             <hr className="mx-12 my-2" />
           </div>
-      ))}
+        ))}
       {roster &&
         <h4 className="text-main text-center my-4">Inactive Equipment</h4>
       }

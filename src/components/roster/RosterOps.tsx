@@ -11,10 +11,9 @@ import { FiStar } from 'react-icons/fi'
 
 type RosterOpsProps = {
   roster?: RosterPlain | null
-  onRosterUpdate?: (updatedRoster: RosterPlain) => void
 }
 
-export default function RosterOps({ roster, onRosterUpdate }: RosterOpsProps) {
+export default function RosterOps({ roster }: RosterOpsProps) {
   /*
     Everything below is persisted in localStorage, which the server cannot see.
     Reading it while rendering makes the client's first render disagree with the

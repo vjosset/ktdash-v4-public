@@ -52,8 +52,8 @@ export default function RosterCard({
                 roster.hasCustomPortrait
                   ? `url(${getRosterPortraitUrl(roster.rosterId)})`
                   : (roster.killteam?.isHomebrew && roster.killteam?.userId
-                      ? `url(/api/killteams/${roster.killteamId}/portrait?thumb=1)`
-                      : `url(/img/killteams/${roster.killteamId}_thumb.webp)`)
+                    ? `url(/api/killteams/${roster.killteamId}/portrait?thumb=1)`
+                    : `url(/img/killteams/${roster.killteamId}_thumb.webp)`)
             }}
           />
         </Link>

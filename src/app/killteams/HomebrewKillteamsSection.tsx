@@ -48,19 +48,19 @@ export default function HomebrewKillteamsSection({ killteams }: { killteams: Kil
       const sumB = b.voteSummary ?? { ratio: 0, total: 0, upvotes: 0 }
 
       switch (sort) {
-        case 'rosters':
-          return (b.rosterCount || 0) - (a.rosterCount || 0)
-        case 'positive':
-          if (sumB.ratio !== sumA.ratio) return (sumB.ratio ?? 0) - (sumA.ratio ?? 0)
-          return (sumB.total ?? 0) - (sumA.total ?? 0)
-        case 'votes':
-          if (sumB.total !== sumA.total) return (sumB.total ?? 0) - (sumA.total ?? 0)
-          return (sumB.upvotes ?? 0) - (sumA.upvotes ?? 0)
-        case 'name-desc':
-          return b.killteamName.localeCompare(a.killteamName)
-        case 'name-asc':
-        default:
-          return a.killteamName.localeCompare(b.killteamName)
+      case 'rosters':
+        return (b.rosterCount || 0) - (a.rosterCount || 0)
+      case 'positive':
+        if (sumB.ratio !== sumA.ratio) return (sumB.ratio ?? 0) - (sumA.ratio ?? 0)
+        return (sumB.total ?? 0) - (sumA.total ?? 0)
+      case 'votes':
+        if (sumB.total !== sumA.total) return (sumB.total ?? 0) - (sumA.total ?? 0)
+        return (sumB.upvotes ?? 0) - (sumA.upvotes ?? 0)
+      case 'name-desc':
+        return b.killteamName.localeCompare(a.killteamName)
+      case 'name-asc':
+      default:
+        return a.killteamName.localeCompare(b.killteamName)
       }
     })
 

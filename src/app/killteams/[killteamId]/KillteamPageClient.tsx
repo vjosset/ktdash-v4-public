@@ -68,17 +68,6 @@ export default function KillteamPageClient({
     return '/' + parts.join('/')
   }
 
-  const getInitialTab = (): Tab => {
-    const parts = pathname.split('/').filter(Boolean)
-    const last = parts[parts.length - 1]
-    if (validTabs.includes(last as Tab)) return last as Tab
-
-    const q = searchParams.get('tab')
-    if (validTabs.includes(q as Tab)) return q as Tab
-
-    return 'operatives'
-  }
-
   const basePath = getBasePath(pathname)
 
   useEffect(() => {
@@ -95,7 +84,9 @@ export default function KillteamPageClient({
     const last = parts[parts.length - 1]
     const nextTab = validTabs.includes(last as Tab) ? (last as Tab) : 'operatives'
     if (nextTab !== tab) setTab(nextTab)
-     
+
+    // Only react to URL changes: this syncs the tab from the URL, not the other way around
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, searchParams])
 
   const handleTabChange = (newTab: Tab) => {

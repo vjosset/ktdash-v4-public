@@ -50,7 +50,7 @@ export default function RosterTools({ roster }: RosterToolsProps) {
           <Markdown>{roster.killteam?.composition}</Markdown>
         </div>
         <div className={tab === 'equip' ? 'block' : 'hidden'}>
-          {roster.killteam?.equipments?.map((eq, idx) => {
+          {roster.killteam?.equipments?.map((eq) => {
             return (
               <div key={eq.eqId}>
                 <h6>{eq.eqName}</h6>
@@ -61,7 +61,7 @@ export default function RosterTools({ roster }: RosterToolsProps) {
           })}
         </div>
         <div className={tab === 'ploys' ? 'block' : 'hidden'}>
-          {roster.killteam?.ploys?.map((ploy, idx) => {
+          {roster.killteam?.ploys?.map((ploy) => {
             return (
               <div key={ploy.ployId}>
                 <h6>{ploy.ployType == 'S' ? 'Strategy' : 'Firefight'}: {ploy.ployName}</h6>

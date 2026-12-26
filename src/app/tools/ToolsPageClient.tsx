@@ -21,7 +21,7 @@ export default function ToolsPageClient() {
   const tab: Tab = validTabs.includes(tabParam as Tab) ? (tabParam as Tab) : defaultTab
 
   const changeTab = (nextTab: Tab) => {
-  const params = new URLSearchParams(searchParams)
+    const params = new URLSearchParams(searchParams)
     if (nextTab === defaultTab) {
       params.delete('tab')
     } else {

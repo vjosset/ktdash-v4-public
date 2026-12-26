@@ -4,7 +4,7 @@ import { parseWeaponRules, WeaponRule } from '@/lib/utils/weaponRules'
 import { WeaponPlain } from '@/types'
 import React, { JSX } from 'react'
 import { GiCrossedSwords, GiMagicSwirl } from 'react-icons/gi'
-import { PiGear } from "react-icons/pi"
+import { PiGear } from 'react-icons/pi'
 import { TfiTarget } from 'react-icons/tfi'
 import { Checkbox } from '../ui'
 import Markdown from '../ui/Markdown'
@@ -48,11 +48,11 @@ export default function WeaponTable({
                 <tr key={wep.wepId}>
                   <td className="py-0.5">
                     {onToggleWeapon && (
-                    <Checkbox
-                      type="checkbox"
-                      checked={selectedWepIds.includes(wep.wepId)}
-                      onChange={() => onToggleWeapon(wep.wepId)}
-                    />
+                      <Checkbox
+                        type="checkbox"
+                        checked={selectedWepIds.includes(wep.wepId)}
+                        onChange={() => onToggleWeapon(wep.wepId)}
+                      />
                     )}
                     <span onClick={() => onToggleWeapon && onToggleWeapon(wep.wepId)}>
                       { ' ' }

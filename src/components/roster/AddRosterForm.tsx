@@ -36,7 +36,7 @@ export default function AddRosterForm({ initialKillteam }: { initialKillteam?: K
         console.error('Failed to load killteams:', err)
         setLoading(false)
       })
-  }, [userId])
+  }, [initialKillteam, userId])
 
   if (!userName) return null
 

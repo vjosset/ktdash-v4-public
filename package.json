@@ -13,7 +13,7 @@
     "build": "next build",
     "build-turbo": "next build --turbo",
     "start": "PORT=7001 next start",
-    "lint": "npx eslint \"src/**/*.ts\" --fix",
+    "lint": "npx eslint \"src/**/*.{ts,tsx}\" --fix",
     "genseed": "ts-node --compiler-options {\\\"module\\\":\\\"CommonJS\\\"} prisma/generateSeedData.ts",
     "purgebots": "ts-node --compiler-options {\\\"module\\\":\\\"CommonJS\\\"} prisma/purgeBotEvents.ts"
   },

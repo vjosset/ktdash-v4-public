@@ -47,7 +47,6 @@ type RosterSummary = Pick<RosterPlain, 'rosterId' | 'rosterName'> & {
 
 export default function KillteamEditorClient({killteam}: { killteam: KillteamPlain }) {
   const router = useRouter()
-  const [error, setError] = useState<string | null>(null)
   const [team, setTeam] = useState<KillteamPlain>(killteam)
   const descTimer = useRef<NodeJS.Timeout | null>(null)
   const compTimer = useRef<NodeJS.Timeout | null>(null)
@@ -57,8 +56,7 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
   const ployTimers = useRef<Record<string, NodeJS.Timeout | null>>({})
 
   // ===== Tabs (local, no URL changes) =====
-  const validTabs = ['general', 'operatives', 'ploys', 'equipments', 'portrait'] as const
-  type Tab = typeof validTabs[number]
+  type Tab = 'general' | 'operatives' | 'ploys' | 'equipments' | 'portrait'
   const [tab, setTab] = useState<Tab>('general')
   const [selectedOpTypeId, setSelectedOpTypeId] = useState<string>(killteam.opTypes[0]?.opTypeId ?? '')
   const [showWeapons, setShowWeapons] = useState(false)
@@ -341,7 +339,7 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
           cache: 'no-store',
         })
         if (!cancelled) setHasPortrait(res.ok)
-      } catch (err) {
+      } catch {
         if (!cancelled) setHasPortrait(false)
       }
     }
@@ -520,7 +518,6 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
         const err = await res.json().catch(() => ({} as any))
         throw new Error(err?.error || 'Save failed')
       }
-      const updated = await res.json()
       toast.success('Operative type saved')
     } catch (e: any) {
       toast.error(e?.message || 'Save failed')
@@ -1305,10 +1302,10 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
 
   const missingDefaultRoster = !!team.defaultRosterId && !ownedRosters.some(r => r.rosterId === team.defaultRosterId)
 
-  if (error || !killteam) {
+  if (!killteam) {
     return (
       <div className="px-1 py-8 max-w-7xl mx-auto">
-        <p className="text-sm text-destructive">{error ?? 'Killteam not found'}</p>
+        <p className="text-sm text-destructive">Killteam not found</p>
       </div>
     )
   }
@@ -1868,7 +1865,6 @@ export default function KillteamEditorClient({killteam}: { killteam: KillteamPla
                                   className="p-1 border border-main rounded hover:bg-muted/20"
                                   aria-label="Drag to reorder"
                                   title="Drag to reorder"
-                                  onMouseDown={(e) => { /* purely visual, drag is on card */ }}
                                 >
                                   <FiMove />
                                 </button>

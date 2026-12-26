@@ -5,7 +5,7 @@ import { NextResponse } from 'next/server'
 
 // Get a name with no nametype specified
 // This is a fallback route that can be used when no specific nametype is provided
-export async function GET(req: Request) {
+export async function GET() {
   let nametype = 'GEORGE,STACEY'
 
   if (nametype.includes(',')) {

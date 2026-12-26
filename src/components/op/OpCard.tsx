@@ -88,7 +88,7 @@ export default function OpCard({
 
   useEffect(() => {
     !op.isOpType && setNewCurrWOUNDS(op.currWOUNDS ?? 0)
-  }, [op.currWOUNDS])
+  }, [op.isOpType, op.currWOUNDS])
 
   const showDesc = (title: string, description: string) => {
     showInfoModal({

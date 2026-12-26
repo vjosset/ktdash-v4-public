@@ -72,20 +72,6 @@ export default function RosterPageClient({
     return '/' + parts.join('/')
   }
 
-  // Determine the current tab from either the path segment or the query (?tab=...)
-  // Path takes precedence; query supports legacy links & the rewrite.
-  const getInitialTab = (): Tab => {
-    const parts = pathname.split('/').filter(Boolean)
-    const last = parts[parts.length - 1]
-    if (validTabs.includes(last as Tab)) return last as Tab
-
-    const tabParam = searchParams.get('tab')
-    if (validTabs.includes(tabParam as Tab)) return tabParam as Tab
-
-    // Default to 'operatives' if no valid tab found
-    return 'operatives'
-  }
-
   const basePath = getBasePath(pathname)
 
   const [tab, setTab] = useState<Tab>(validTabs.includes(initialTab as Tab) ? (initialTab as Tab) : 'operatives')
@@ -180,9 +166,11 @@ export default function RosterPageClient({
     const last = parts[parts.length - 1]
     const nextTab = validTabs.includes(last as Tab) ? (last as Tab) : 'operatives'
     if (nextTab !== tab) setTab(nextTab)
-    
-     
-  }, [pathname, searchParams])  // keep deps as pathname + searchParams
+
+    // Only react to URL changes. The opponent tab is never in the URL, so depending on
+    // `tab` would send the user back to operatives as soon as they open it
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, searchParams])
 
   const updateOp = (updated: OpPlain) => {
     setOps(prev =>
@@ -267,7 +255,7 @@ export default function RosterPageClient({
 
   const handleEditRosterClick = () => { setShowEditRosterModal(true)}
 
-  const toggleSpotlight = async (rosterId: string) => {
+  const toggleSpotlight = async () => {
     const res = await fetch(`/api/rosters/${roster.rosterId}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
@@ -738,7 +726,7 @@ export default function RosterPageClient({
 
           {/* Ops */}
           <div className={tab === 'ops' ? 'block print:hidden' : 'hidden'}>
-            <RosterOps roster={roster} onRosterUpdate={(updated) => setRoster(updated)} />
+            <RosterOps roster={roster} />
           </div>
 
           {/* Battles */}
@@ -777,11 +765,11 @@ export default function RosterPageClient({
                 <div
                   role="button"
                   tabIndex={0}
-                  onClick={() => toggleSpotlight(roster.rosterId)}
+                  onClick={() => toggleSpotlight()}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault()
-                      toggleSpotlight(roster.rosterId)
+                      toggleSpotlight()
                     }
                   }}
                   aria-pressed={roster.isSpotlight}
@@ -940,7 +928,7 @@ export default function RosterPageClient({
             onClose={() => setShowDeploymentModal(false)}
           >
             <div className="space-y-4 max-h-[60vh] overflow-y-auto">
-              {ops.map((op, idx) => {
+              {ops.map((op) => {
                 const toggle = async (next: boolean) => {
                   // optimistic update
                   setOps(prev => prev.map(o => o.opId === op.opId ? { ...o, isDeployed: next } : o))

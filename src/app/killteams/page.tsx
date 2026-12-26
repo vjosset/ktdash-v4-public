@@ -39,7 +39,7 @@ export async function generateMetadata(
 
   return generatePageMetadata({
     title: title,
-    description: `Browse all killteams, operatives, ploys, equipment, tacops, and painted minis.`,
+    description: 'Browse all killteams, operatives, ploys, equipment, tacops, and painted minis.',
     images,
     keywords: ['home', 'roster builder', 'battle tracker', 'killteam', 'killteams', 'operatives', 'datacards'],
     pagePath: `/killteams${tab !== 'standard' ? `?tab=${tab}` : ''}`

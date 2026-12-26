@@ -52,7 +52,7 @@ export async function GET(
         'Link': `<${GAME.ROOT_URL}/api/killteams/${killteamId}/portrait>; rel="canonical"`
       },
     })
-  } catch (err) {
+  } catch {
     return new NextResponse('Image not found', { status: 404 })
   }
 }

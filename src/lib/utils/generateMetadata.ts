@@ -41,8 +41,6 @@ export async function generatePageMetadata({
     alt: img.alt || pageTitle,
   }))
 
-  const firstImage = normalizedImages[0] || null
-
   return {
     title: pageTitle,
     description: pageDescription,

@@ -24,7 +24,7 @@ export async function generateMetadata({ params, searchParams }:
     }
   }
   
-  const images: string[] = [];
+  const images: string[] = []
   if (roster.hasCustomPortrait) {
     images.push(getRosterPortraitUrl(roster.rosterId))
   }
@@ -46,8 +46,8 @@ export async function generateMetadata({ params, searchParams }:
     description: roster.description || `${roster.killteam?.killteamName} Roster for KillTeam`,
     images: 
       images.length > 0
-      ? images.map((img) => ({url: img}))
-      : [{ url: fallbackKillteamImg }],
+        ? images.map((img) => ({url: img}))
+        : [{ url: fallbackKillteamImg }],
     keywords: [roster.rosterName, roster.killteam?.killteamName ?? '', isGallery ? 'photo gallery' : '', 'roster', 'roster builder', 'battle tracker'],
     pagePath: `/rosters/${roster.rosterId}${isGallery ? '/gallery' : ''}`
   })

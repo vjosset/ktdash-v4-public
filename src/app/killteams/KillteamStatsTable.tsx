@@ -8,10 +8,6 @@ import { FiChevronDown, FiChevronUp } from 'react-icons/fi'
 
 type SortKey = 'killteamName' | 'winRate' | 'record' | 'rosterCount'
 
-// Formatted with a fixed locale rather than the viewer's: this renders on the
-// server too, and a locale-dependent number would mismatch on hydration
-const numberFormatter = new Intl.NumberFormat('en-US')
-
 export default function KillteamStatsTable({
   killteams,
   battlesEnabled,
