@@ -31,7 +31,7 @@ export async function POST(req: Request) {
 
   const team = await KillteamService.getKillteamRow(data.killteamId)
   if (!team) return new NextResponse('Killteam not found', { status: 404 })
-  if (team.userId !== session.user.userId && session.user.userId !== 'vince') return new NextResponse('Forbidden', { status: 403 })
+  if (team.userId !== session.user.userId && !session.user.isAdmin) return new NextResponse('Forbidden', { status: 403 })
   if (team.factionId !== 'HBR') return new NextResponse('Forbidden', { status: 403 })
 
   const count = await EquipmentService.countForKillteam(team.killteamId)

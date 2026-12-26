@@ -10,6 +10,7 @@ datasource db {
 model User {
   userId    String   @id @db.VarChar(20)
   userName  String   @unique @db.VarChar(250)
+  isAdmin   Boolean  @default(false)
   password  String   @db.VarChar(250)
   isPrivate Boolean  @default(false)
   createdAt DateTime @default(now())

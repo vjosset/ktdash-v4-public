@@ -55,7 +55,7 @@ export default function ToolsPageClient() {
             <button className={tabClasses(tab === 'resources')} onClick={() => changeTab('resources')}>
               Resources
             </button>
-            {session?.user?.userId === 'vince' && (
+            {session?.user?.isAdmin && (
               <button className={tabClasses(tab === 'admin')} onClick={() => changeTab('admin')}>
                 Admin
               </button>
@@ -71,7 +71,7 @@ export default function ToolsPageClient() {
             </div>
             {/* Wider than the other two: the admin tab carries stat tables and match rows,
                 not the narrow forms that Settings and Resources are built around */}
-            {session?.user?.userId === 'vince' && (
+            {session?.user?.isAdmin && (
               <div className={'w-full max-w-3xl mx-auto ' + (tab === 'admin' ? 'block' : 'hidden')}>
                 <AdminTools />
               </div>

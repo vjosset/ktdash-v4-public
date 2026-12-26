@@ -66,7 +66,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ opType
 
   const team = await KillteamService.getKillteamRow(row.killteamId)
   if (!team) return new NextResponse('Killteam not found', { status: 404 })
-  if (team.userId !== session.user.userId && session.user.userId !== 'vince') return new NextResponse('Forbidden', { status: 403 })
+  if (team.userId !== session.user.userId && !session.user.isAdmin) return new NextResponse('Forbidden', { status: 403 })
   if (team.factionId !== 'HBR') return new NextResponse('Forbidden', { status: 403 })
 
   const body = await req.json().catch(() => ({}))
@@ -88,7 +88,7 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ opTyp
 
   const team = await KillteamService.getKillteamRow(row.killteamId)
   if (!team) return new NextResponse('Killteam not found', { status: 404 })
-  if (team.userId !== session.user.userId && session.user.userId !== 'vince') return new NextResponse('Forbidden', { status: 403 })
+  if (team.userId !== session.user.userId && !session.user.isAdmin) return new NextResponse('Forbidden', { status: 403 })
   if (team.factionId !== 'HBR') return new NextResponse('Forbidden', { status: 403 })
 
   await OpTypeService.deleteOpType(opTypeId)

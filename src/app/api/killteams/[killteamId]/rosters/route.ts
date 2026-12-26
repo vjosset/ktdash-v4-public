@@ -24,7 +24,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ killteam
   }
 
   const requesterId = session.user.userId
-  const isAdmin = requesterId === 'vince'
+  const isAdmin = session.user.isAdmin
 
   if (killteam.userId !== requesterId && !isAdmin) {
     return new NextResponse('Forbidden', { status: 403 })

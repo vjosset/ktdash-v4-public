@@ -24,7 +24,7 @@ type DailySignupRow = {
 // Get the stats
 export async function GET(req: Request) {
   const session = await getAuthSession()
-  if (!session?.user || session.user.userId != 'vince') return new NextResponse('Unauthorized', { status: 401 })
+  if (!session?.user?.isAdmin) return new NextResponse('Unauthorized', { status: 401 })
 
   // Days are bucketed in the viewer's zone, not the server's - the two are
   // rarely the same, and an evening event should land on the day the viewer

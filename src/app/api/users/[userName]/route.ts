@@ -24,7 +24,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ userNa
   const { userName } = await params
 
   const session = await getAuthSession()
-  if (!session?.user || (session.user.userName !== userName && session.user.userId !== 'vince')) {
+  if (!session?.user || (session.user.userName !== userName && !session.user.isAdmin)) {
     return new NextResponse('Unauthorized', { status: 401 })
   }
 

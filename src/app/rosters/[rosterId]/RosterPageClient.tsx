@@ -767,7 +767,7 @@ export default function RosterPageClient({
 
           {/* Gallery */}
           <div className={tab === 'gallery' ? 'block print:hidden' : 'hidden'}>
-            {session?.user?.userId == 'vince' && (
+            {session?.user?.isAdmin && (
               roster.user?.isPrivate ? (
                 <div className="flex items-center gap-2 text-muted cursor-not-allowed" title="User has set their rosters to private">
                   <Checkbox checked={false} disabled readOnly aria-hidden="true" />

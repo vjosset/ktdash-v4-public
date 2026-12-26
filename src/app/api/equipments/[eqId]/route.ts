@@ -13,7 +13,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ eqId: 
   if (!eq.killteamId) return new NextResponse('Forbidden', { status: 403 }) // universal not editable here
   const team = await KillteamService.getKillteamRow(eq.killteamId)
   if (!team) return new NextResponse('Not Found', { status: 404 })
-  if (team.userId !== session.user.userId && session.user.userId !== 'vince') return new NextResponse('Forbidden', { status: 403 })
+  if (team.userId !== session.user.userId && !session.user.isAdmin) return new NextResponse('Forbidden', { status: 403 })
   if (team.factionId !== 'HBR') return new NextResponse('Forbidden', { status: 403 })
 
   const body = await req.json().catch(() => ({} as any))
@@ -47,7 +47,7 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ eqId:
   if (!eq.killteamId) return new NextResponse('Forbidden', { status: 403 })
   const team = await KillteamService.getKillteamRow(eq.killteamId)
   if (!team) return new NextResponse('Not Found', { status: 404 })
-  if (team.userId !== session.user.userId && session.user.userId !== 'vince') return new NextResponse('Forbidden', { status: 403 })
+  if (team.userId !== session.user.userId && !session.user.isAdmin) return new NextResponse('Forbidden', { status: 403 })
   if (team.factionId !== 'HBR') return new NextResponse('Forbidden', { status: 403 })
 
   await EquipmentService.deleteEquipment(eqId)

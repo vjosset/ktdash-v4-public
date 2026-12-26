@@ -26,7 +26,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ roster
   const roster = await RosterService.getRosterRow(rosterId)
 
   // Check if this Roster belongs to current user
-  if (!roster || (roster.userId !== session.user.userId && session?.user.userId != 'vince')) {
+  if (!roster || (roster.userId !== session.user.userId && !session.user.isAdmin)) {
     return new NextResponse('Forbidden', { status: 403 })
   }
 
@@ -35,7 +35,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ roster
   if (error !== undefined) return NextResponse.json({ error }, { status: 400 })
 
   // Only admin can change spotlight (on or off), even on their own rosters
-  if (session.user.userId != 'vince') {
+  if (!session.user.isAdmin) {
     delete updates.isSpotlight
   }
 

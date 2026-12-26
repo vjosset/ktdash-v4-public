@@ -28,7 +28,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ killte
   if (!row) return new NextResponse('Not Found', { status: 404 })
 
   // Enforce ownership or admin override
-  if (row.userId !== session.user.userId && session.user.userId !== 'vince') {
+  if (row.userId !== session.user.userId && !session.user.isAdmin) {
     return new NextResponse('Forbidden', { status: 403 })
   }
 
@@ -116,7 +116,7 @@ export async function DELETE(req: Request, { params }: { params: Promise<{ killt
   const row = await KillteamService.getKillteamRow(killteamId)
   if (!row) return new NextResponse('Not Found', { status: 404 })
 
-  if (row.userId !== session.user.userId && session.user.userId !== 'vince') {
+  if (row.userId !== session.user.userId && !session.user.isAdmin) {
     return new NextResponse('Forbidden', { status: 403 })
   }
 
