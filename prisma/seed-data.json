@@ -20387,7 +20387,7 @@
       "abilityId": "IMP-INQ-INQ-AES24-REV-SPT",
       "opTypeId": "IMP-INQ-AES24-REV",
       "abilityName": "Spot",
-      "description": "**SUPPORT**\nSelect one enemy operative visible to this operative. Until the end of the turning point, whenever a friendly EXACTION SQUAD operative within 3\" of this operative is shooting that enemy operative,\nyou can use this effect. If you do:\n\n- That friendly operative’s ranged weapons have the Seek Light weapon rule.\n- That enemy operative cannot be obscured.\n\nThis operative cannot perform this action while within control range of an enemy operative.",
+      "description": "Select one enemy operative visible to and within 8\" of this operative. Until the end of the turning point, whenever a friendly EXACTION SQUAD operative is shooting that enemy operative,\n you can use this effect. If you do:\n\n- That friendly operative’s ranged weapons have the Seek Light weapon rule.\n- That enemy operative cannot be obscured.\n\nThis operative cannot perform this action while within control range of an enemy operative.",
       "AP": 1,
       "isFactionRule": false
     },
